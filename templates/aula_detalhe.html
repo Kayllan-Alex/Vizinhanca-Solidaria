@@ -1,0 +1,362 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{{ aula.titulo }} — Aula</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="{% static 'css/pagPrincipal.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/aula_detalhe.css' %}" />
+		<link rel="icon" href="{% static 'img/icon.png' %}" type="image/x-icon" />
+	</head>
+	<body class="paginaPerfil com-nav-fixa-topo">
+		<nav class="barraNavegacao vs-nav-site" aria-label="Navegação">
+			<div class="containerNavegacao">
+				{% if user.is_authenticated %}
+				<a href="{% url 'principal' %}?secao=aulas" class="textoMarca">
+					← Painel
+				</a>
+				<div class="acoesNavegacao">
+					<button
+						type="button"
+						class="alternadorTema"
+						id="botaoTema"
+						onclick="alternarTemaGlobal()"
+						title="Alternar tema"
+					>
+						🌙
+					</button>
+				</div>
+				{% else %}
+				<a href="{% url 'inicial' %}" class="textoMarca">← Início</a>
+				<div class="acoesNavegacao">
+					<button
+						type="button"
+						class="alternadorTema"
+						id="botaoTema"
+						onclick="alternarTemaGlobal()"
+						title="Alternar tema"
+					>
+						🌙
+					</button>
+					<a href="{% url 'login' %}" class="botaoSair">Entrar</a>
+				</div>
+				{% endif %}
+			</div>
+		</nav>
+
+		<main class="containerPrincipal aulaDetalheContainer">
+			<article class="aulaDetalhe">
+				<header class="aulaDetalheHero">
+					<div class="aulaDetalheIntro">
+						<p class="distintivoInline">{{ aula.categoria }}</p>
+
+						<h1>{{ aula.titulo }}</h1>
+
+						<div class="aulaAutorLinha">
+							{% if aula.usuario %}
+							<a
+								href="{% url 'perfil_username' aula.usuario.username %}"
+								class="linkPerfilMini"
+							>
+								{% if aula.usuario.perfil.foto_perfil %}
+								<img
+									src="{{ aula.usuario.perfil.foto_perfil.url }}"
+									alt=""
+									class="avatarMini"
+								/>
+								{% else %}
+								<span class="avatarMini placeholder">
+									{{ aula.usuario.username|make_list|first|upper }}
+								</span>
+								{% endif %}
+								<span>{{ aula.nome_exibicao }}</span>
+							</a>
+							{% else %}
+							<span>{{ aula.nome_exibicao }}</span>
+							{% endif %}
+
+							<span class="aulaData">
+								Publicada em {{ aula.criado_em|date:"d \d\e F \d\e Y" }}
+							</span>
+						</div>
+
+						<div class="aulaResumo">{{ aula.descricao|linebreaks }}</div>
+					</div>
+
+					<aside class="aulaDetalheCapa" aria-label="Capa da aula">
+						{% if aula.foto %}
+						<img src="{{ aula.foto.url }}" alt="{{ aula.titulo }}" />
+						{% else %}
+						<div class="aulaDetalheCapaPlaceholder">
+							{% if aula.usuario.perfil.foto_perfil %}
+							<img
+								src="{{ aula.usuario.perfil.foto_perfil.url }}"
+								alt="Autor da aula"
+							/>
+							{% else %}
+							<img src="{% static 'img/default-aula.jpg' %}" alt="Aula" />
+							{% endif %}
+						</div>
+						{% endif %}
+					</aside>
+				</header>
+
+				<section class="aulaAcoesTopo" aria-label="Ações da aula">
+					{% if user.is_authenticated %} {% if aula.usuario_id != user.id %}
+					<button
+						type="button"
+						class="botaoLikeAula {% if user_liked %}ativo{% endif %}"
+						id="btnLikeDetalhe"
+						data-aula-id="{{ aula.pk }}"
+						onclick="toggleLikeDetalhe(this)"
+						title="{% if user_liked %}Remover curtida{% else %}Curtir esta aula{% endif %}"
+					>
+						♥
+						<span class="likeLabel">
+							{% if user_liked %}Curtiu{% else %}Curtir{% endif %}
+						</span>
+					</button>
+					{% endif %} {% else %}
+					<a href="{% url 'login' %}" class="botao botaoSecundario">
+						Entrar para curtir
+					</a>
+					{% endif %}
+
+					<span
+						class="contadorCurtidasAula contadorCurtidasDetalhe"
+						id="likeCountDetalhe"
+					>
+						{{ likes_count }} curtida{% if likes_count != 1 %}s{% endif %}
+					</span>
+
+					<span
+						class="feedbackAulaGlobal"
+						id="feedbackAulaGlobal"
+						role="status"
+					></span>
+
+					{% if user.is_authenticated and aula.usuario_id != user.id %}
+					<div class="acoesSecundarias">
+						<button
+							type="button"
+							class="botao botaoPerigoSuave botaoPequeno"
+							onclick="abrirDenunciaAula()"
+							title="Reportar problema com esta aula"
+						>
+							⚑ Denunciar
+						</button>
+					</div>
+					{% endif %}
+				</section>
+
+				<section class="gradeDetalhesAula" aria-label="Detalhes da aula">
+					<div class="detalheAulaItem">
+						<span class="detalheAulaRotulo">
+							<span class="detalheAulaIcone">🏷️</span>
+							Categoria
+						</span>
+						<strong>{{ aula.categoria }}</strong>
+					</div>
+					<div class="detalheAulaItem">
+						<span class="detalheAulaRotulo">
+							<span class="detalheAulaIcone">📍</span>
+							Local
+						</span>
+						<strong>{{ aula.localizacao|default:"Não informado" }}</strong>
+					</div>
+					<div class="detalheAulaItem">
+						<span class="detalheAulaRotulo">
+							<span class="detalheAulaIcone">🕐</span>
+							Horário
+						</span>
+						<strong>{{ aula.horario|default:"Não informado" }}</strong>
+					</div>
+					<div class="detalheAulaItem">
+						<span class="detalheAulaRotulo">
+							<span class="detalheAulaIcone">📦</span>
+							Material
+						</span>
+						<strong>
+							{% if aula.url_video and aula.arquivo_video %}
+								YouTube e arquivo enviado
+							{% elif aula.url_video %}
+								Link do YouTube
+							{% elif aula.arquivo_video %}
+								Arquivo de vídeo
+							{% else %}
+								Texto da aula
+							{% endif %}
+						</strong>
+					</div>
+				</section>
+
+				{% if youtube_embed or aula.arquivo_video %}
+				<section class="blocoAula blocoAulaVideo">
+					<h2>
+						<span class="blocoAulaIcone">▶</span>
+						Aula em vídeo {% if youtube_embed %}
+						<span class="videoStatusBadge">YouTube</span>
+						{% endif %}
+					</h2>
+
+					{% if youtube_embed %}
+					<div class="embedYoutube">
+						<iframe
+							id="playerYoutubeAula"
+							src="{{ youtube_embed }}?rel=0&enablejsapi=1&origin={{ request.scheme }}://{{ request.get_host }}"
+							title="Vídeo da aula: {{ aula.titulo }}"
+							loading="lazy"
+							referrerpolicy="strict-origin-when-cross-origin"
+							allow="
+								accelerometer;
+								autoplay;
+								clipboard-write;
+								encrypted-media;
+								gyroscope;
+								picture-in-picture;
+								web-share;
+							"
+							allowfullscreen
+						></iframe>
+					</div>
+					<div class="controlesVideoAula">
+						<button
+							type="button"
+							class="botao botaoPrimario botaoPequeno"
+							onclick="controlarYoutubeAula('playVideo')"
+						>
+							▶ Reproduzir
+						</button>
+						<button
+							type="button"
+							class="botao botaoSecundario botaoPequeno"
+							onclick="controlarYoutubeAula('pauseVideo')"
+						>
+							⏸ Pausar
+						</button>
+						<a
+							href="{{ aula.url_video }}"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="botao botaoSecundario botaoPequeno"
+						>
+							↗ Abrir no YouTube
+						</a>
+					</div>
+
+					{% elif aula.arquivo_video %}
+					<video
+						class="playerVideoAula"
+						controls
+						playsinline
+						preload="metadata"
+						src="{{ aula.arquivo_video.url }}"
+					></video>
+					{% endif %}
+				</section>
+				{% endif %} {% if aula.arquivo_video %}
+				<section class="blocoAula">
+					<h2>
+						<span class="blocoAulaIcone">📎</span>
+						Arquivo da aula
+					</h2>
+					<a
+						href="{{ aula.arquivo_video.url }}"
+						class="linkArquivoAula"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<span class="iconArquivo">▣</span>
+						<span class="linkArquivoAulaTexto">
+							<strong>Arquivo de vídeo enviado pelo autor</strong>
+							<small>Clique para abrir ou baixar</small>
+						</span>
+					</a>
+				</section>
+				{% endif %} {% if aula.conteudo %}
+				<section class="blocoAula">
+					<h2>
+						<span class="blocoAulaIcone">📄</span>
+						Conteúdo
+					</h2>
+					<div class="aulaConteudo">{{ aula.conteudo|linebreaks }}</div>
+				</section>
+				{% endif %}
+			</article>
+
+			{% if user.is_authenticated and aula.usuario_id != user.id %}
+			<div class="modal" id="modalDenunciaAula">
+				<div class="conteudoModal">
+					<button
+						type="button"
+						class="fecharModal"
+						onclick="fecharDenunciaAula()"
+					>
+						×
+					</button>
+					<div class="cabecalhoModal">
+						<h2>Registrar denúncia</h2>
+						<p class="subtitulo">Informe o problema encontrado nesta aula.</p>
+					</div>
+					<form id="formularioDenunciaAula" class="formulario">
+						{% csrf_token %}
+						<input type="hidden" name="tipo" value="aula" />
+						<input type="hidden" name="objeto_id" value="{{ aula.pk }}" />
+						<input
+							type="hidden"
+							name="denunciado"
+							value="{{ aula.usuario_id }}"
+						/>
+						<div class="grupoFormulario">
+							<label for="denunciaMotivoAula">Motivo</label>
+							<select id="denunciaMotivoAula" name="motivo" required>
+								<option value="">Selecione</option>
+								<option value="spam">Spam ou propaganda</option>
+								<option value="ofensa">Ofensas ou assédio</option>
+								<option value="enganoso">Conteúdo enganoso ou ilegal</option>
+								<option value="outro">Outro</option>
+							</select>
+						</div>
+						<div class="grupoFormulario">
+							<label for="denunciaDescricaoAula">Descrição</label>
+							<textarea
+								id="denunciaDescricaoAula"
+								name="descricao"
+								required
+								rows="5"
+								minlength="10"
+								maxlength="2000"
+								placeholder="Descreva o problema com clareza..."
+							></textarea>
+						</div>
+						<div class="acoesFormulario">
+							<button type="submit" class="botao botaoPrimario">
+								Enviar denúncia
+							</button>
+							<button
+								type="button"
+								class="botao botaoSecundario"
+								onclick="fecharDenunciaAula()"
+							>
+								Cancelar
+							</button>
+						</div>
+						<p
+							class="feedbackFormulario"
+							id="feedbackDenunciaAula"
+							role="status"
+						></p>
+					</form>
+				</div>
+			</div>
+			{% endif %}
+		</main>
+		<script src="{% static 'js/tema-global.js' %}"></script>
+		<script src="{% static 'js/aula_detalhe.js' %}"></script>
+	</body>
+</html>

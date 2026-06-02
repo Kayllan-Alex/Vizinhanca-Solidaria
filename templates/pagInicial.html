@@ -1,0 +1,505 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="Vizinhança Solidária" />
+		<meta name="theme-color" content="#0d0c0a" />
+		<title>Vizinhança Solidária - Comunidade de Apoio Mútuo</title>
+		<link rel="icon" href="{% static 'img/icon.png' %}" type="image/x-icon" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="{% static 'css/pagInicial.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/nav-global.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+	</head>
+	<body class="com-nav-fixa-topo pag-inicial">
+		<script src="{% static 'js/tema-global.js' %}"></script>
+		<div class="bolha bolha-1" aria-hidden="true"></div>
+		<div class="bolha bolha-2" aria-hidden="true"></div>
+		<nav
+			class="barraNavegacao vs-nav-site"
+			role="navigation"
+			aria-label="Navegação principal"
+		>
+			<div class="containerNavegacao">
+				<span class="textoMarca">Vizinhança Solidária</span>
+				<div class="acoesNavegacao">
+					<button
+						type="button"
+						class="alternadorTema"
+						onclick="alternarTemaGlobal()"
+						id="botaoTema"
+						aria-label="Alternar tema claro/escuro"
+						title="Alternar tema"
+					>
+						<span aria-hidden="true">🌙</span>
+					</button>
+					<a href="{% url 'login' %}" class="botaoSair">Entrar ou cadastrar</a>
+				</div>
+			</div>
+		</nav>
+
+		<main>
+			<section class="heroi" aria-labelledby="titulo-heroi">
+				<div class="conteudo-heroi">
+					<div class="distintivo-heroi">
+						<span aria-hidden="true">🌱</span>
+						Economia circular e apoio mútuo
+					</div>
+					<h1 id="titulo-heroi">
+						Sua vizinhança<br />mais <em>unida</em> do que<br />nunca
+					</h1>
+					<p class="subtitulo-heroi">
+						Conectamos vizinhos para emprestar ferramentas, compartilhar
+						alimentos e participar de aulas online gratuitas. Porque o que você
+						precisa pode estar logo ali na esquina.
+					</p>
+					<div class="botoes-heroi">
+						<a
+							href="{% url 'login' %}"
+							class="botao botao-heroi botao-heroi-preenchido"
+						>
+							Quero participar
+							<span aria-hidden="true">→</span>
+						</a>
+					</div>
+				</div>
+
+				<div class="rolagem-heroi" aria-hidden="true">
+					<div class="linha-rolagem"></div>
+					<span>role para baixo</span>
+				</div>
+			</section>
+
+			<section class="estatisticas" aria-labelledby="titulo-estatisticas">
+				<div class="container-estatisticas">
+					<h2 id="titulo-estatisticas" class="oculto-visualmente">
+						Números da Vizinhança Solidária
+					</h2>
+					<div class="grade-estatisticas">
+						<div class="item-estatistica">
+							<div class="numero-estatistica">Online</div>
+							<div class="descricao-estatistica">Faça em casa</div>
+						</div>
+						<div class="item-estatistica">
+							<div class="numero-estatistica">4</div>
+							<div class="descricao-estatistica">Tipos de ajudas</div>
+						</div>
+						<div class="item-estatistica">
+							<div class="numero-estatistica">100%</div>
+							<div class="descricao-estatistica">Gratuito</div>
+						</div>
+						<div class="item-estatistica">
+							<div class="numero-estatistica">
+								<span aria-hidden="true">∞</span
+								><span class="oculto-visualmente">Infinito</span>
+							</div>
+							<div class="descricao-estatistica">Solidariedade</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="secao-problema" aria-labelledby="titulo-problema">
+				<div class="container">
+					<article class="conteudo-problema">
+						<header class="cabecalho-secao">
+							<span class="etiqueta-secao">O problema</span>
+							<h2 id="titulo-problema" class="titulo-secao">
+								Temos mais do que <em>precisamos</em>,<br />mas vivemos isolados
+							</h2>
+							<p class="descricao-secao">
+								Muitas vezes, uma pessoa tem exatamente o que outra precisa. Mas
+								sem um canal de comunicação, recursos são desperdiçados e
+								vizinhos continuam estranhos.
+							</p>
+						</header>
+
+						<div class="grade-problemas" role="list">
+							<article class="cartao-problema" role="listitem">
+								<div
+									class="icone-problema"
+									style="background: rgba(231, 76, 60, 0.12)"
+									aria-hidden="true"
+								>
+									😔
+								</div>
+								<div class="texto-problema">
+									<h3>Isolamento social</h3>
+									<p>
+										Moramos lado a lado há anos sem nos conhecermos. O tecido
+										social se desfaz.
+									</p>
+								</div>
+							</article>
+
+							<article class="cartao-problema" role="listitem">
+								<div
+									class="icone-problema"
+									style="background: rgba(241, 196, 15, 0.12)"
+									aria-hidden="true"
+								>
+									🗑️
+								</div>
+								<div class="texto-problema">
+									<h3>Desperdício de recursos</h3>
+									<p>
+										Ferramentas que usamos uma vez, alimentos excedentes. Tudo
+										jogado fora.
+									</p>
+								</div>
+							</article>
+
+							<article class="cartao-problema" role="listitem">
+								<div
+									class="icone-problema"
+									style="background: rgba(52, 152, 219, 0.12)"
+									aria-hidden="true"
+								>
+									📡
+								</div>
+								<div class="texto-problema">
+									<h3>Falta de canal simples</h3>
+									<p>
+										Não existe um lugar fácil para pedir ajuda ou oferecer o que
+										você tem de sobra.
+									</p>
+								</div>
+							</article>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<section
+				id="como-funciona"
+				class="secao-funcionamento"
+				aria-labelledby="titulo-funcionamento"
+			>
+				<div class="container">
+					<header class="cabecalho-secao">
+						<span class="etiqueta-secao">A solução</span>
+						<h2 id="titulo-funcionamento" class="titulo-secao">
+							Simples como bater na <em>porta do vizinho</em>
+						</h2>
+						<p class="descricao-secao">
+							Em poucos passos você já está conectado à sua comunidade.
+						</p>
+					</header>
+
+					<ol class="lista-passos">
+						<li class="item-passo">
+							<article class="cartao-passo">
+								<div class="contador-passo" aria-label="Passo 1 de 4">01</div>
+								<div class="icone-passo" aria-hidden="true">✍️</div>
+								<h3>Crie sua conta</h3>
+								<p>
+									Cadastre-se com seu nome, bairro e cidade. Em menos de 2
+									minutos você já faz parte.
+								</p>
+							</article>
+						</li>
+
+						<li class="item-passo">
+							<article class="cartao-passo">
+								<div class="contador-passo" aria-label="Passo 2 de 4">02</div>
+								<div class="icone-passo" aria-hidden="true">📢</div>
+								<h3>Publique ou busque</h3>
+								<p>
+									Tem algo para oferecer? Publica. Precisa de algo? Busca.
+									Simples assim.
+								</p>
+							</article>
+						</li>
+
+						<li class="item-passo">
+							<article class="cartao-passo">
+								<div class="contador-passo" aria-label="Passo 3 de 4">03</div>
+								<div class="icone-passo" aria-hidden="true">💬</div>
+								<h3>Entre em contato</h3>
+								<p>
+									Converse diretamente pelo chat interno com seu vizinho e
+									combine os detalhes.
+								</p>
+							</article>
+						</li>
+
+						<li class="item-passo">
+							<article class="cartao-passo">
+								<div class="contador-passo" aria-label="Passo 4 de 4">04</div>
+								<div class="icone-passo" aria-hidden="true">🤝</div>
+								<h3>Troque e avalie</h3>
+								<p>
+									Realize a troca, doação ou empréstimo e ajude a construir
+									confiança na comunidade.
+								</p>
+							</article>
+						</li>
+					</ol>
+				</div>
+			</section>
+
+			<section class="secao-categorias" aria-labelledby="titulo-categorias">
+				<div class="container">
+					<header class="cabecalho-secao">
+						<span class="etiqueta-secao">Categorias</span>
+						<h2 id="titulo-categorias" class="titulo-secao">
+							O que você pode <em>achar</em> por aqui
+						</h2>
+					</header>
+
+					<div class="grade-categorias" role="list">
+						<article class="cartao-categoria" role="listitem">
+							<div class="icone-categoria" aria-hidden="true">🔨</div>
+							<h3>Ferramentas</h3>
+							<p>Empreste ou pegue emprestado</p>
+						</article>
+
+						<article class="cartao-categoria" role="listitem">
+							<div class="icone-categoria" aria-hidden="true">🥦</div>
+							<h3>Alimentos</h3>
+							<p>Doe ou busque alimentos frescos</p>
+						</article>
+
+						<article class="cartao-categoria" role="listitem">
+							<div class="icone-categoria" aria-hidden="true">📚</div>
+							<h3>Educação</h3>
+							<p>Aulas online 100% gratuitas</p>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section class="secao-valores" aria-labelledby="titulo-valores">
+				<div class="container">
+					<div class="encapsulador-valores">
+						<article class="conteudo-valores">
+							<header class="cabecalho-secao">
+								<span class="etiqueta-secao">Nossos valores</span>
+								<h2 id="titulo-valores" class="titulo-secao">
+									Tecnologia a serviço das <em>pessoas</em>
+								</h2>
+								<p class="descricao-secao">
+									A Vizinhança Solidária não é só um site. É uma crença de que a
+									tecnologia pode aproximar ao invés de isolar.
+								</p>
+							</header>
+
+							<ul class="lista-valores" role="list">
+								<li class="item-valor" role="listitem">
+									<div
+										class="ponto-valor"
+										style="background: var(--accent)"
+										aria-hidden="true"
+									></div>
+									<div class="conteudo-valor">
+										<h3>Confiança mútua</h3>
+										<p>
+											Sistema de avaliações que constrói reputação dentro da
+											comunidade.
+										</p>
+									</div>
+								</li>
+
+								<li class="item-valor" role="listitem">
+									<div
+										class="ponto-valor"
+										style="background: var(--green)"
+										aria-hidden="true"
+									></div>
+									<div class="conteudo-valor">
+										<h3>Sustentabilidade</h3>
+										<p>
+											Menos desperdício, mais reutilização. O planeta agradece.
+										</p>
+									</div>
+								</li>
+
+								<li class="item-valor" role="listitem">
+									<div
+										class="ponto-valor"
+										style="background: #7aadff"
+										aria-hidden="true"
+									></div>
+									<div class="conteudo-valor">
+										<h3>Democracia e inclusão</h3>
+										<p>
+											Gratuito, simples e acessível para todo tipo de vizinho.
+										</p>
+									</div>
+								</li>
+							</ul>
+						</article>
+
+						<aside
+							class="visual-valores"
+							aria-label="Exemplos de ofertas na plataforma"
+						>
+							<div class="exemplo-cartao exemplo-cartao-1">
+								<div class="etiqueta-cartao">Nova oferta</div>
+								<div class="titulo-cartao" aria-hidden="true">
+									🔧 Furadeira disponível
+								</div>
+								<div class="meta-cartao">João • Aldeota, Fortaleza</div>
+								<span class="etiqueta-cartao-tipo tag-amber">Empréstimo</span>
+							</div>
+
+							<div class="exemplo-cartao exemplo-cartao-2">
+								<div class="etiqueta-cartao">Pedido de ajuda</div>
+								<div class="titulo-cartao" aria-hidden="true">
+									📚 Aula de matemática
+								</div>
+								<div class="meta-cartao">Maria • Meireles, Fortaleza</div>
+								<span class="etiqueta-cartao-tipo tag-blue">Educação</span>
+							</div>
+
+							<div class="exemplo-cartao exemplo-cartao-3">
+								<div class="etiqueta-cartao">Doação disponível</div>
+								<div class="titulo-cartao" aria-hidden="true">
+									🥦 Legumes frescos da horta
+								</div>
+								<div class="meta-cartao">Seu Antônio • Benfica, Fortaleza</div>
+								<span class="etiqueta-cartao-tipo tag-green">Doação</span>
+							</div>
+						</aside>
+					</div>
+				</div>
+			</section>
+
+			<section class="secao-chamada-acao" aria-labelledby="titulo-chamada-acao">
+				<div class="container">
+					<div class="conteudo-chamada-acao">
+						<h2 id="titulo-chamada-acao" class="titulo-chamada-acao">
+							Quer fazer parte de uma vizinhança mais <em>solidária</em>?
+						</h2>
+						<p class="descricao-chamada-acao">
+							Então se cadastre agora. É gratuito, rápido e pode mudar a forma
+							como você vê seus vizinhos para sempre.
+						</p>
+						<div class="botoes-chamada-acao">
+							<a
+								href="{% url 'login' %}"
+								class="botao botao-chamada-acao botao-chamada-acao-preenchido"
+							>
+								Criar minha conta grátis
+								<span aria-hidden="true">→</span>
+							</a>
+						</div>
+						<p class="beneficios-chamada-acao">
+							<span aria-hidden="true">✓</span>100% gratuito
+							<span aria-hidden="true">·</span>
+							<span aria-hidden="true">✓</span>100% seguro
+							<span aria-hidden="true">·</span>
+							<span aria-hidden="true">✓</span>100% online
+						</p>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="rodape-vs" role="contentinfo">
+			<div class="rodape-vs-inner">
+				<div class="rodape-vs-esq">
+					<p class="rodape-vs-titulo">Projeto Vizinhança Solidária</p>
+					<p class="rodape-vs-copy">Desenvolvido por Kayllan Álex</p>
+					<p class="rodape-vs-copy">EEEP Maria José Medeiros · © 2026</p>
+				</div>
+
+				<div class="rodape-vs-dir">
+					<a
+						class="chip-rede"
+						href="https://www.instagram.com/kaywzz.py/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Instagram do criador"
+					>
+						<span class="chip-ico" aria-hidden="true">
+							<svg
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+								<path
+									d="M16 11.37A4 4 0 1 1 12.63 8A4 4 0 0 1 16 11.37z"
+								></path>
+								<line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+							</svg>
+						</span>
+						<span class="chip-rede-texto">
+							<span class="chip-rede-rotulo">Instagram</span>
+						</span>
+					</a>
+					<a
+						class="chip-rede"
+						href="https://replit.com/@kaywzz"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Perfil no Replit"
+					>
+						<span
+							class="chip-ico"
+							aria-hidden="true"
+							style="
+								color: currentColor;
+								display: inline-flex;
+								align-items: center;
+								justify-content: center;
+							"
+						>
+							<svg
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<rect x="3" y="3" width="8" height="8" rx="2"></rect>
+								<rect x="13" y="8" width="8" height="8" rx="2"></rect>
+								<rect x="3" y="13" width="8" height="8" rx="2"></rect>
+							</svg>
+						</span>
+
+						<span class="chip-rede-texto">
+							<span class="chip-rede-rotulo">Replit</span>
+						</span>
+					</a>
+					<a
+						class="chip-rede"
+						href="https://github.com/Kayllan-Alex"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="GitHub do criador"
+					>
+						<span class="chip-ico" aria-hidden="true">
+							<svg
+								width="20"
+								height="20"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+							>
+								<path
+									d="M12 .3C5.4.3 0 5.7 0 12.3c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.3.8 1 .8 2v2.9c0 .3.2.7.8.6 4.8-1.6 8.2-6.1 8.2-11.4C24 5.7 18.6.3 12 .3z"
+								></path>
+							</svg>
+						</span>
+						<span class="chip-rede-texto">
+							<span class="chip-rede-rotulo">GitHub</span>
+						</span>
+					</a>
+				</div>
+			</div>
+		</footer>
+
+		<script src="{% static 'js/pagInicial.js' %}"></script>
+	</body>
+</html>

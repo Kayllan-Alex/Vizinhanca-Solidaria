@@ -1,0 +1,1788 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="Vizinhança Solidária" />
+		<title>Vizinhança Solidária</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="{% static 'css/pagPrincipal.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/nav-global.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/perfil.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/pagPrincipal_melhorias.css' %}" />
+		<link rel="icon" href="{% static 'img/icon.png' %}" type="image/x-icon" />
+	</head>
+	<body>
+		<script src="{% static 'js/tema-global.js' %}"></script>
+		<nav class="barraNavegacao vs-nav-site" aria-label="Menu principal">
+			<div class="containerNavegacao vs-nav-principal-inner">
+				<span class="textoMarca">Vizinhança Solidária</span>
+
+				<div class="menuNavegacao">
+					<button type="button" class="botaoNav ativo" data-secao="inicio">
+						<span class="icone" aria-hidden="true">🏠</span>
+						<span class="texto">Painel</span>
+					</button>
+					<button type="button" class="botaoNav" data-secao="publicar">
+						<span class="icone" aria-hidden="true">➕</span>
+						<span class="texto">Publicar</span>
+					</button>
+					<button type="button" class="botaoNav" data-secao="explorar">
+						<span class="icone" aria-hidden="true">🔍</span>
+						<span class="texto">Explorar</span>
+					</button>
+					<button type="button" class="botaoNav" data-secao="aulas">
+						<span class="icone" aria-hidden="true">📚</span>
+						<span class="texto">Aulas</span>
+					</button>
+					<button type="button" class="botaoNav" data-secao="meus-anuncios">
+						<span class="icone" aria-hidden="true">📋</span>
+						<span class="texto">Publicações</span>
+					</button>
+					<button type="button" class="botaoNav" data-secao="perfil">
+						<span class="icone" aria-hidden="true">👤</span>
+						<span class="texto">Minha conta</span>
+					</button>
+				</div>
+
+				<div class="acoesNavegacao">
+					{% if mostrar_link_denuncias_admin %}
+					<a href="{% url 'admin_denuncias' %}" class="botaoNavPainel"
+						>Denúncias</a
+					>
+					{% endif %}
+					<button
+						type="button"
+						class="alternadorTema"
+						id="botaoTema"
+						onclick="alternarTemaGlobal()"
+						title="Alternar tema"
+					>
+						🌙
+					</button>
+					<a href="{% url 'logout' %}" class="botaoSair">Sair</a>
+				</div>
+			</div>
+		</nav>
+
+		<nav class="navMobile" aria-label="Menu inferior">
+			<button
+				type="button"
+				class="botaoNavMobile ativo"
+				data-secao="inicio"
+				title="Painel"
+			>
+				🏠
+			</button>
+			<button
+				type="button"
+				class="botaoNavMobile"
+				data-secao="publicar"
+				title="Publicar"
+			>
+				➕
+			</button>
+			<button
+				type="button"
+				class="botaoNavMobile"
+				data-secao="explorar"
+				title="Explorar"
+			>
+				🔍
+			</button>
+			<button
+				type="button"
+				class="botaoNavMobile"
+				data-secao="aulas"
+				title="Aulas"
+			>
+				📚
+			</button>
+			<button
+				type="button"
+				class="botaoNavMobile"
+				data-secao="meus-anuncios"
+				title="Meus anúncios"
+			>
+				📋
+			</button>
+			<button
+				type="button"
+				class="botaoNavMobile"
+				data-secao="perfil"
+				title="Conta"
+			>
+				👤
+			</button>
+		</nav>
+
+		<div class="barraBotoesTopMobile">
+			<button
+				type="button"
+				class="botaoSairMobile"
+				onclick="window.location.href='{% url 'logout' %}'"
+				title="Sair da conta"
+			>
+				Sair
+			</button>
+
+			<div style="display:flex;align-items:center;gap:0.35rem;">
+				{% if mostrar_link_denuncias_admin %}
+				<a
+					href="{% url 'admin_denuncias' %}"
+					class="botaoAdminMobile"
+					title="Denúncias (admin)"
+				>
+					🚨 Denúncias
+				</a>
+				{% endif %}
+				<button
+					type="button"
+					class="alternadorTemaMobile"
+					onclick="alternarTemaGlobal()"
+					title="Alternar tema"
+				>
+					🌙
+				</button>
+			</div>
+		</div>
+
+		<main class="containerPrincipal">
+			{% if messages %}
+			<div class="containerAlertas">
+				{% for message in messages %} {% if 'success' in message.tags %}
+				<div class="alerta alerta-success">
+					<span class="iconeAlerta">✓</span>
+					<span class="mensagemAlerta">{{ message }}</span>
+					<button
+						type="button"
+						class="fecharAlerta"
+						onclick="this.parentElement.remove()"
+					>
+						×
+					</button>
+				</div>
+				{% elif 'error' in message.tags %}
+				<div class="alerta alerta-error">
+					<span class="iconeAlerta">✕</span>
+					<span class="mensagemAlerta">{{ message }}</span>
+					<button
+						type="button"
+						class="fecharAlerta"
+						onclick="this.parentElement.remove()"
+					>
+						×
+					</button>
+				</div>
+				{% else %}
+				<div class="alerta alerta-info">
+					<span class="iconeAlerta">ℹ</span>
+					<span class="mensagemAlerta">{{ message }}</span>
+					<button
+						type="button"
+						class="fecharAlerta"
+						onclick="this.parentElement.remove()"
+					>
+						×
+					</button>
+				</div>
+				{% endif %} {% endfor %}
+			</div>
+			{% endif %}
+
+			<section class="secao ativa" data-secao="inicio">
+				<div class="cabecalhoSecao">
+					<h1>{{ saudacao_inicio }} 👋</h1>
+					<p class="subtitulo">
+						Escolha como quer contribuir com sua comunidade
+					</p>
+				</div>
+
+				<div class="gradeAcoes">
+					<div class="cartaoAcao" onclick="trocarSecao('publicar')">
+						<div class="iconeAcao">➕</div>
+						<h2>Publicar</h2>
+						<p>Anúncios de itens ou aulas para a comunidade</p>
+						<button type="button" class="botao botaoPrimario">Começar</button>
+					</div>
+
+					<div class="cartaoAcao" onclick="trocarSecao('explorar')">
+						<div class="iconeAcao">🔍</div>
+						<h2>Explorar</h2>
+						<p>Encontre doações, empréstimos e vendas perto de você</p>
+						<button type="button" class="botao botaoPrimario">Explorar</button>
+					</div>
+
+					<div class="cartaoAcao" onclick="trocarSecao('aulas')">
+						<div class="iconeAcao">📚</div>
+						<h2>Aulas disponíveis</h2>
+						<p>Aprenda com vídeos e materiais compartilhados</p>
+						<button type="button" class="botao botaoPrimario">Ver aulas</button>
+					</div>
+				</div>
+
+				<div class="secaoRecente">
+					<div class="tituloSecao">
+						<h2>Anúncios Recentes</h2>
+						<p>Veja as últimas publicações da comunidade</p>
+					</div>
+
+					<div class="gradeAnuncios">
+						{% for anuncio in anuncios|slice:":6" %}
+						<div class="cartaoAnuncio">
+					
+							<div class="linhaAutorAnuncio">
+								<a href="{% url 'perfil_username' anuncio.usuario.username %}" class="autorAnuncio">
+					
+									{% if anuncio.usuario.perfil.foto_perfil %}
+									<img
+										src="{{ anuncio.usuario.perfil.foto_perfil.url }}"
+										alt="Foto de perfil"
+										class="fotoAutorMini"
+									/>
+									{% else %}
+									<span class="fotoAutorMini placeholder">
+										{{ anuncio.usuario.username|make_list|first|upper }}
+									</span>
+									{% endif %}
+					
+									<span class="nomeAutorAnuncio">
+										{{ anuncio.usuario.get_short_name|default:anuncio.usuario.username }}
+									</span>
+					
+								</a>
+					
+								{% if anuncio.usuario_id != user.id %}
+								<button
+									type="button"
+									class="botaoDenunciaMini"
+									onclick="abrirModalDenuncia('anuncio', {{ anuncio.id }})"
+								>
+									Denunciar
+								</button>
+								{% endif %}
+							</div>
+					
+							<div class="cabecalhoAnuncio">
+								<h3>{{ anuncio.titulo }}</h3>
+					
+								<span class="distintivo">
+									{{ anuncio.get_categoria_display }}
+								</span>
+							</div>
+					
+							{% if anuncio.foto %}
+							<div class="imagemAnuncioContainer">
+								<img
+									src="{{ anuncio.foto.url }}"
+									alt="{{ anuncio.titulo }}"
+									class="imagemAnuncio"
+								/>
+							</div>
+							{% endif %}
+					
+							<p class="descricaoAnuncio">
+								{{ anuncio.descricao|truncatewords:20 }}
+							</p>
+					
+							<div class="metadadosAnuncio">
+								<div class="itemMeta">
+									<span class="iconeMeta">📍</span>
+									<span>{{ anuncio.localizacao }}</span>
+								</div>
+					
+								<div class="itemMeta">
+									<span class="iconeMeta">🔄</span>
+									<span>{{ anuncio.get_tipo_display }}</span>
+								</div>
+							</div>
+					
+							<button
+								type="button"
+								class="botao botaoSecundario largura-completa"
+								onclick="abrirModalContato(
+									{{ anuncio.id }},
+									'{{ anuncio.usuario.get_short_name|default:anuncio.usuario.username|escapejs }}',
+									'{{ anuncio.usuario.email|escapejs }}',
+									'{{ anuncio.usuario.perfil.telefone|default:""|escapejs }}'
+								)"
+							>
+								Entrar em contato
+							</button>
+					
+						</div>
+						{% empty %}
+						<div class="estadoVazio">
+							<p class="iconeVazio">📭</p>
+							<p>Nenhum anúncio disponível no momento</p>
+						</div>
+						{% endfor %}
+					</div>
+				</div>
+			</section>
+
+			<section class="secao" data-secao="publicar">
+				<div class="cabecalhoSecao">
+					<h1>Publicar</h1>
+					<p class="subtitulo">
+						Escolha entre item da comunidade ou aula. Um formulário por vez.
+					</p>
+				</div>
+
+				<div class="abasPublicar" role="tablist">
+					<button
+						type="button"
+						class="botaoAbaPublicar ativo"
+						data-publicar="anuncio"
+						role="tab"
+						aria-selected="true"
+					>
+						Item
+					</button>
+					<button
+						type="button"
+						class="botaoAbaPublicar"
+						data-publicar="aula"
+						role="tab"
+						aria-selected="false"
+					>
+						Aula
+					</button>
+				</div>
+
+				<div id="painelPublicarAnuncio" class="painelPublicar blocoPublicar">
+					<h2 class="tituloBlocoPublicar">Novo anúncio</h2>
+					<form
+						method="POST"
+						action="{% url 'criar_anuncio' %}"
+						enctype="multipart/form-data"
+						class="formulario formularioPublicar"
+						id="formCriarAnuncio"
+					>
+						{% csrf_token %}
+
+						<div class="grupoFormulario">
+							<label for="titulo">Título do anúncio</label>
+							<input
+								type="text"
+								id="titulo"
+								name="titulo"
+								required
+								placeholder="Ex: Furadeira Bosch 650W"
+								maxlength="200"
+							/>
+							<small>Seja específico para atrair interessados</small>
+						</div>
+
+						<div class="grupoFormulario">
+							<label for="descricao">Descrição</label>
+							<textarea
+								id="descricao"
+								name="descricao"
+								required
+								placeholder="Descreva o estado, características, etc."
+								rows="5"
+								maxlength="1000"
+							></textarea>
+						</div>
+
+						<div class="linhaFormulario">
+							<div class="grupoFormulario">
+								<label>Categoria</label>
+								<div class="botoesCategorias" role="tablist">
+									<button
+										type="button"
+										class="botaoCategoria"
+										data-cat="alimento"
+									>
+										Alimento
+									</button>
+									<button type="button" class="botaoCategoria" data-cat="roupa">
+										Roupa
+									</button>
+									<button
+										type="button"
+										class="botaoCategoria"
+										data-cat="ferramenta"
+									>
+										Ferramenta
+									</button>
+									<button type="button" class="botaoCategoria" data-cat="livro">
+										Livro
+									</button>
+									<button
+										type="button"
+										class="botaoCategoria"
+										data-cat="eletronico"
+									>
+										Eletrônicos
+									</button>
+								</div>
+								<input
+									type="hidden"
+									id="categoria"
+									name="categoria"
+									required
+									value=""
+								/>
+							</div>
+
+							<div class="grupoFormulario">
+								<label for="tipo">Tipo
+								</label>
+								<select id="tipo" name="tipo" required></select>
+							</div>
+						</div>
+
+						<div class="linhaFormulario">
+							<div class="grupoFormulario">
+								<label for="localizacao">Localização</label>
+								<input
+									type="text"
+									id="localizacao"
+									name="localizacao"
+									required
+									placeholder="Ex: Jangurussu, Fortaleza"
+								/>
+							</div>
+
+							<div class="grupoFormulario">
+								<label for="telefone">Número de telefone</label>
+								<input
+									id="id_telefone"
+									type="tel"
+									name="telefone"
+									placeholder="(85) 99999-9999"
+									required
+									maxlength="15"
+									inputmode="numeric"
+									value="{{ form_data.telefone|default:'' }}"
+								/>
+							</div>
+						</div>
+
+						<div class="grupoFormulario">
+							<label for="foto">Foto do item</label>
+							<div class="containerArquivo">
+								<input
+									type="file"
+									id="foto"
+									name="foto"
+									accept="image/*"
+									onchange="visualizarImagem(this)"
+								/>
+							</div>
+							<small>
+								Tamanho máximo: 10MB.
+								Formatos suportados: JPG, JPEG, PNG, GIF, WEBP, BMP, TIFF, SVG, ICO e AVIF.
+							</small>
+
+							<div class="previewContainer" id="wrapPreviewAnuncio">
+								<button
+									type="button"
+									id="btnRemoverFoto"
+									class="btnRemoverFoto"
+									onclick="removerImagem()"
+									aria-label="Remover imagem"
+								>
+									×
+								</button>
+								<div id="previewImagem" class="previewImagem"></div>
+							</div>
+						</div>
+
+						<div id="camposDinamicos"></div>
+
+						<div class="acoesFormulario">
+							<button type="submit" class="botao botaoPrimario">
+								Publicar anúncio
+							</button>
+							<button type="reset" class="botao botaoSecundario">Limpar</button>
+						</div>
+					</form>
+				</div>
+
+				<div
+					id="painelPublicarAula"
+					class="painelPublicar blocoPublicar"
+					hidden
+				>
+					<h2 class="tituloBlocoPublicar">Nova aula</h2>
+					<form
+						method="post"
+						action="{% url 'criar_aula' %}"
+						enctype="multipart/form-data"
+						class="formulario formularioPublicar"
+					>
+						{% csrf_token %}
+						<div class="grupoFormulario">
+							<label for="aulaTitulo">Título</label>
+							<input
+								type="text"
+								id="aulaTitulo"
+								name="titulo"
+								required
+								maxlength="200"
+							/>
+						</div>
+						<div class="grupoFormulario">
+							<label for="aulaDescricao">Descrição</label>
+							<textarea
+								id="aulaDescricao"
+								name="descricao"
+								required
+								rows="3"
+								maxlength="2000"
+							></textarea>
+						</div>
+						<div class="grupoFormulario">
+							<label for="aulaCategoria">Categoria</label>
+							<input
+								type="text"
+								id="aulaCategoria"
+								name="categoria"
+								required
+								maxlength="100"
+								placeholder="Ex.: culinária, informática"
+							/>
+						</div>
+						<div class="grupoFormulario">
+							<label for="aulaConteudo">Conteúdo</label>
+							<textarea
+								id="aulaConteudo"
+								name="conteudo"
+								rows="6"
+								maxlength="50000"
+								placeholder="Roteiro, materiais, dicas..."
+							></textarea>
+						</div>
+						<div class="grupoFormulario">
+							<label for="aulaVideo">Link do YouTube (opcional)</label>
+							<input
+								type="url"
+								id="aulaVideo"
+								name="url_video"
+								maxlength="500"
+								placeholder="https://www.youtube.com/..."
+							/>
+						</div>
+						<div class="grupoFormulario">
+							<label for="aulaArquivoVideo">Ou enviar vídeo (MP4/WebM)</label>
+							<input
+								type="file"
+								id="aulaArquivoVideo"
+								name="arquivo_video"
+								accept="video/mp4,video/webm,.mp4,.webm"
+							/>
+							<small>
+								Tamanho máximo: 1GB.
+								Formatos suportados: MP4 e WebM.
+								O vídeo poderá ser reproduzido diretamente na página da aula.
+							</small>
+						</div>
+						<div class="linhaFormulario">
+							<div class="grupoFormulario">
+								<label for="aulaLocal">Local (opcional)</label>
+								<input
+									type="text"
+									id="aulaLocal"
+									name="localizacao"
+									maxlength="255"
+								/>
+							</div>
+							<div class="grupoFormulario">
+								<label for="aulaHorario">Horário (opcional)</label>
+								<input
+									type="text"
+									id="aulaHorario"
+									name="horario"
+									maxlength="100"
+								/>
+							</div>
+						</div>
+						<div class="grupoFormulario">
+							<label for="aulaFoto">Imagem de capa</label>
+							<input type="file" id="aulaFoto" name="foto" accept="image/*" />
+							<small>
+								Máximo 10MB. Formatos aceitos: JPG, JPEG, PNG, GIF, WEBP, BMP, TIFF, SVG, ICO e AVIF.
+							</small>
+						</div>
+						<button type="submit" class="botao botaoPrimario">
+							Publicar aula
+						</button>
+					</form>
+				</div>
+			</section>
+
+			<section class="secao" data-secao="explorar">
+				<div class="cabecalhoSecao">
+					<h1>Explorar anúncios</h1>
+					<p class="subtitulo">
+						Somente itens da comunidade — as aulas ficam na aba Aulas
+					</p>
+				</div>
+
+				<div class="filtros">
+					<button
+						type="button"
+						class="botaoFiltro ativo"
+						onclick="filtrarAnuncios('tudo', this)"
+					>
+						Todos
+					</button>
+					<button
+						type="button"
+						class="botaoFiltro"
+						onclick="filtrarAnuncios('alimento', this)"
+					>
+						Alimento
+					</button>
+					<button
+						type="button"
+						class="botaoFiltro"
+						onclick="filtrarAnuncios('roupa', this)"
+					>
+						Roupa
+					</button>
+					<button
+						type="button"
+						class="botaoFiltro"
+						onclick="filtrarAnuncios('ferramenta', this)"
+					>
+						Ferramenta
+					</button>
+					<button
+						type="button"
+						class="botaoFiltro"
+						onclick="filtrarAnuncios('livro', this)"
+					>
+						Livro
+					</button>
+					<button
+						type="button"
+						class="botaoFiltro"
+						onclick="filtrarAnuncios('eletronico', this)"
+					>
+						Eletrônicos
+					</button>
+					<button
+						type="button"
+						class="botaoFiltro"
+						onclick="filtrarAnuncios('outro', this)"
+					>
+						Outro
+					</button>
+				</div>
+
+				<div class="gradeAnuncios" id="containerAnuncios">
+					{% for anuncio in anuncios %}
+					<div class="cartaoAnuncio" data-categoria="{{ anuncio.categoria }}">
+						<div class="linhaAutorAnuncio">
+							<a
+								href="{% url 'perfil_username' anuncio.usuario.username %}"
+								class="autorAnuncio"
+							>
+								{% if anuncio.usuario.perfil.foto_perfil %}
+								<img
+									src="{{ anuncio.usuario.perfil.foto_perfil.url }}"
+									alt=""
+									class="fotoAutorMini"
+								/>
+								{% else %}
+								<span class="fotoAutorMini placeholder">
+									{{ anuncio.usuario.username|make_list|first|upper }}
+								</span>
+								{% endif %}
+
+								<span class="nomeAutorAnuncio">
+									{{ anuncio.usuario.get_short_name|default:anuncio.usuario.username }}
+								</span>
+							</a>
+
+							{% if anuncio.usuario_id != user.id %}
+							<button
+								type="button"
+								class="botaoDenunciaMini"
+								onclick="abrirModalDenuncia('anuncio', {{ anuncio.id }})"
+							>
+								Denunciar
+							</button>
+							{% endif %}
+						</div>
+
+						<div class="cabecalhoAnuncio">
+							<h3>{{ anuncio.titulo }}</h3>
+
+							<span class="distintivo">
+								{{ anuncio.get_categoria_display }}
+							</span>
+						</div>
+
+						{% if anuncio.foto %}
+						<div class="imagemAnuncioContainer">
+							<img
+								src="{{ anuncio.foto.url }}"
+								alt="{{ anuncio.titulo }}"
+								class="imagemAnuncio"
+							/>
+						</div>
+						{% endif %}
+
+						<p class="descricaoAnuncio">
+							{{ anuncio.descricao|truncatewords:25 }}
+						</p>
+
+						<div class="metadadosAnuncio">
+							<div class="itemMeta">
+								<span class="iconeMeta">📍</span>
+								<span>{{ anuncio.localizacao }}</span>
+							</div>
+
+							<div class="itemMeta">
+								<span class="iconeMeta">🔄</span>
+								<span>{{ anuncio.get_tipo_display }}</span>
+							</div>
+						</div>
+
+						<button
+							type="button"
+							class="botao botaoSecundario largura-completa"
+							onclick="abrirModalContato({{ anuncio.id }}, '{{ anuncio.usuario.get_short_name|default:anuncio.usuario.username|escapejs }}', '{{ anuncio.usuario.email|escapejs }}', '{{ anuncio.usuario.perfil.telefone|escapejs }}')"
+						>
+							Entrar em contato
+						</button>
+					</div>
+
+					{% empty %}
+					<div class="estadoVazio">
+						<p class="iconeVazio">📭</p>
+						<p>Nenhum anúncio encontrado</p>
+					</div>
+					{% endfor %}
+				</div>
+			</section>
+
+			<section class="secao" data-secao="aulas">
+				<div class="cabecalhoSecao">
+					<h1>Aulas da comunidade</h1>
+					<p class="subtitulo">
+						Somente aulas aqui. Para publicar, use a aba <strong>Publicar</strong>.
+					</p>
+			
+					<button
+						type="button"
+						class="botao botaoSecundario"
+						onclick="trocarSecao('publicar')"
+					>
+						Ir para publicar
+					</button>
+				</div>
+			
+				<div class="gradeAnuncios">
+					{% for aula in aulas %}
+					<div class="cartaoAnuncio" data-categoria="{{ aula.categoria }}">
+			
+						<div class="topoAutor">
+							{% if aula.usuario and aula.usuario.username %}
+								<a href="{% url 'perfil_username' aula.usuario.username %}" class="autorAnuncio">
+							{% else %}
+								<div class="autorAnuncio">
+							{% endif %}
+			
+								{% if aula.usuario.perfil.foto_perfil %}
+									<img
+										src="{{ aula.usuario.perfil.foto_perfil.url }}"
+										alt=""
+										class="fotoAutorMini"
+									/>
+								{% else %}
+									<span class="fotoAutorMini placeholder">
+										{{ aula.usuario.username|make_list|first|upper }}
+									</span>
+								{% endif %}
+			
+								<div class="infoAutor">
+									<span class="nomeAutorAnuncio">
+										{{ aula.usuario.get_short_name|default:aula.usuario.username }}
+									</span>
+			
+									<span class="categoriaAutor">
+										{{ aula.categoria }}
+									</span>
+								</div>
+			
+							</a>
+			
+							{% if aula.usuario_id != user.id %}
+							<button
+								type="button"
+								class="botaoDenunciaMini"
+								onclick="abrirModalDenuncia('aula', {{ aula.id }})"
+							>
+								Denunciar
+							</button>
+							{% endif %}
+						</div>
+			
+						{% if aula.foto %}
+						<div class="imagemAnuncioContainer">
+							<img
+								src="{{ aula.foto.url }}"
+								alt="{{ aula.titulo }}"
+								class="imagemAnuncio"
+							/>
+						</div>
+						{% endif %}
+			
+						<h3 class="tituloAnuncio">{{ aula.titulo }}</h3>
+			
+						<p class="descricaoAnuncio">
+							{{ aula.descricao|truncatewords:25 }}
+						</p>
+			
+						<div class="metadadosAnuncio">
+							<div class="itemMeta">
+								<span class="iconeMeta">📍</span>
+								<span>{{ aula.localizacao }}</span>
+							</div>
+
+						</div>
+			
+						<a
+							href="{% url 'detalhe_aula' aula.id %}"
+							class="botao botaoPrimario largura-completa"
+						>
+							Assistir aula
+						</a>
+			
+					</div>
+					{% empty %}
+					<div class="estadoVazio">
+						<p class="iconeVazio">📭</p>
+						<p>Nenhuma aula publicada ainda</p>
+					</div>
+					{% endfor %}
+				</div>
+			</section>
+
+			<section class="secao" data-secao="meus-anuncios">
+				<div class="cabecalhoSecao">
+					<h1>Minhas Publicações</h1>
+					<p class="subtitulo">Gerencie suas publicações (anúncios e aulas)</p>
+					<button
+						type="button"
+						class="botao botaoPrimario"
+						onclick="trocarSecao('publicar')"
+					>
+						+ Novo anúncio ou aula
+					</button>
+				</div>
+
+				<div class="abas">
+					<button class="botaoAba ativo" onclick="trocarAba('ativos', this)">
+						🌎 Publicos ({{ minhas_publicacoes_ativas_count }})
+					</button>
+					<button class="botaoAba" onclick="trocarAba('privados', this)">
+						🔒 Privados ({{ minhas_publicacoes_inativas_count }})
+					</button>
+				</div>
+
+				<div class="conteudoAba ativo" id="aba-ativos">
+					<div class="listaAnuncios">
+				
+						{% for anuncio in meus_anuncios_ativos %}
+						<div class="itemAnuncio itemAnuncioItem">
+							<div class="conteudoItem">
+								<div class="conteudoItemTopo">
+									<h3>{{ anuncio.titulo }}</h3>
+									<span class="badgeTipoItem anuncio">{{ anuncio.get_categoria_display }}</span>
+								</div>
+								<p class="metaItem">
+									<span>{{ anuncio.get_tipo_display }}</span>
+									<span>•</span>
+									<span>{{ anuncio.localizacao }}</span>
+								</p>
+							</div>
+							<div class="acoesItem">
+								<button
+									type="button"
+									class="botaoIcone botaoEdicao"
+									title="Editar anúncio"
+									onclick="abrirModalEdicao({{ anuncio.id }}, '{{ anuncio.tipo }}', '{{ anuncio.categoria }}')"
+								>
+									✏️ <span class="rotuloBtn">Editar</span>
+								</button>
+								<button
+									type="button"
+									class="botaoIcone botaoDeletar"
+									title="Apagar anúncio"
+									onclick="abrirModalDeletar({{ anuncio.id }}, '{{ anuncio.titulo|escapejs }}')"
+								>
+									🗑️ <span class="rotuloBtn">Apagar</span>
+								</button>
+								<button
+									type="button"
+									class="botaoIcone botaoPrivacidade"
+									title="Tornar privado"
+									onclick="togglePrivacidadeAnuncio({{ anuncio.id }})"
+								>
+									🔒 <span class="rotuloBtn">Privar</span>
+								</button>
+							</div>
+						</div>
+						{% endfor %}
+				
+						{% for aula in minhas_aulas_ativas %}
+						<div class="itemAnuncio itemAula">
+							<div class="conteudoItem">
+								<div class="conteudoItemTopo">
+									<h3>{{ aula.titulo }}</h3>
+									<span class="badgeTipoItem aula">Aula · {{ aula.categoria }}</span>
+								</div>
+								<p class="metaItem">
+									{% if aula.localizacao %}<span>{{ aula.localizacao }}</span><span>•</span>{% endif %}
+									<span>{{ aula.criado_em|date:"d/m/Y" }}</span>
+								</p>
+							</div>
+							<div class="acoesItem">
+								<button
+									type="button"
+									class="botaoIcone botaoEdicao"
+									title="Editar aula"
+									onclick="abrirModalEdicaoAula({{ aula.id }})"
+								>
+									✏️ <span class="rotuloBtn">Editar</span>
+								</button>
+								<button
+									type="button"
+									class="botaoIcone botaoDeletar"
+									title="Apagar aula"
+									onclick="abrirModalDeletarAula({{ aula.id }}, '{{ aula.titulo|escapejs }}')"
+								>
+									🗑️ <span class="rotuloBtn">Apagar</span>
+								</button>
+								<button
+									type="button"
+									class="botaoIcone botaoPrivacidade"
+									title="Tornar privado"
+									onclick="togglePrivacidadeAula({{ aula.id }})"
+								>
+									🔒 <span class="rotuloBtn">Privar</span>
+								</button>
+							</div>
+						</div>
+						{% endfor %}
+				
+						{% if not meus_anuncios_ativos and not minhas_aulas_ativas %}
+						<div class="estadoVazio">
+							<p class="iconeVazio">📋</p>
+							<p>Nenhum item publicado ainda</p>
+						</div>
+						{% endif %}
+				
+					</div>
+				</div>
+
+
+				
+				<div class="conteudoAba" id="aba-privados">
+					<div class="listaAnuncios">
+				
+						{% for anuncio in meus_anuncios_inativos %}
+						<div class="itemAnuncio itemAnuncioItem privado">
+							<div class="conteudoItem">
+								<div class="conteudoItemTopo">
+									<h3>{{ anuncio.titulo }}</h3>
+									<span class="badgeTipoItem anuncio">{{ anuncio.get_categoria_display }}</span>
+								</div>
+								<p class="metaItem">
+									<span>{{ anuncio.get_tipo_display }}</span>
+									<span>•</span>
+									<span>Privado</span>
+								</p>
+							</div>
+							<div class="acoesItem">
+								<button
+									type="button"
+									class="botaoIcone botaoEdicao"
+									title="Editar anúncio"
+									onclick="abrirModalEdicao({{ anuncio.id }}, '{{ anuncio.tipo }}', '{{ anuncio.categoria }}')"
+								>
+									✏️ <span class="rotuloBtn">Editar</span>
+								</button>
+								<button
+									type="button"
+									class="botaoIcone botaoDeletar"
+									title="Apagar anúncio"
+									onclick="abrirModalDeletar({{ anuncio.id }}, '{{ anuncio.titulo|escapejs }}')"
+								>
+									🗑️ <span class="rotuloBtn">Apagar</span>
+								</button>
+								<button
+									type="button"
+									class="botaoIcone botaoPrivacidade"
+									title="Tornar público"
+									onclick="togglePrivacidadeAnuncio({{ anuncio.id }})"
+								>
+									🌎 <span class="rotuloBtn">Publicar</span>
+								</button>
+							</div>	
+						</div>
+						{% endfor %}
+				
+						{% for aula in minhas_aulas_inativas %}
+						<div class="itemAnuncio itemAula privado">
+							<div class="conteudoItem">
+								<div class="conteudoItemTopo">
+									<h3>{{ aula.titulo }}</h3>
+									<span class="badgeTipoItem aula">Aula · {{ aula.categoria }}</span>
+								</div>
+								<p class="metaItem">
+									<span>Privado</span>
+								</p>
+							</div>
+							<div class="acoesItem">
+								<button
+									type="button"
+									class="botaoIcone botaoEdicao"
+									title="Editar aula"
+									onclick="abrirModalEdicaoAula({{ aula.id }})"
+								>
+									✏️ <span class="rotuloBtn">Editar</span>
+								</button>
+								<button
+									type="button"
+									class="botaoIcone botaoDeletar"
+									title="Apagar aula"
+									onclick="abrirModalDeletarAula({{ aula.id }}, '{{ aula.titulo|escapejs }}')"
+								>
+									🗑️ <span class="rotuloBtn">Apagar</span>
+								</button>
+								<button
+									type="button"
+									class="botaoIcone botaoPrivacidade"
+									title="Tornar pública"
+									onclick="togglePrivacidadeAula({{ aula.id }})"
+								>
+									🌎 <span class="rotuloBtn">Publicar</span>
+								</button>
+							</div>
+						</div>
+						{% endfor %}
+				
+						{% if not meus_anuncios_inativos and not minhas_aulas_inativas %}
+						<div class="estadoVazio">
+							<p class="iconeVazio">🔒</p>
+							<p>Nenhum item privado</p>
+						</div>
+						{% endif %}
+				
+					</div>
+				</div>
+			</section>
+
+			<section class="secao" data-secao="perfil">
+				<div class="cabecalhoSecao">
+					<h1>Minha conta</h1>
+					<p class="subtitulo">
+						Edite seus dados e segurança aqui. O perfil público é somente
+						leitura.
+					</p>
+				</div>
+
+				<div class="abas">
+					<button
+						type="button"
+						class="botaoAba ativo"
+						onclick="trocarAba('dados', this)"
+					>
+						📝 Dados pessoais
+					</button>
+					<button
+						type="button"
+						class="botaoAba"
+						onclick="trocarAba('seguranca', this)"
+					>
+						🔒 Segurança
+					</button>
+				</div>
+
+				<div class="conteudoAba ativo" id="aba-dados">
+					<form
+						method="POST"
+						class="formulario"
+						enctype="multipart/form-data"
+						style="max-width: 600px"
+					>
+						{% csrf_token %}
+
+						<div class="grupoFormulario">
+							<label for="fotoPerfil">Foto de Perfil</label>
+							<div class="containerFotoPerfil">
+								{% if request.user.perfil.foto_perfil %}
+								<img
+									src="{{ request.user.perfil.foto_perfil.url }}"
+									alt="Foto de perfil"
+									class="fotoPerfilPreview"
+								/>
+								{% else %}
+								<div class="fotoPerfilPlaceholder">👤</div>
+								{% endif %}
+							</div>
+							<input
+								id="fotoPerfil"
+								type="file"
+								name="foto_perfil"
+								accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff,.svg,.ico,.avif,image/*"
+								onchange="visualizarFotoPerfil(this)"
+							/>
+							<small>
+								Máximo 10MB. Formatos aceitos: JPG, JPEG, PNG, GIF, WEBP, BMP, TIFF, SVG, ICO e AVIF.
+							</small>
+						</div>
+
+						<div class="grupoFormulario">
+							<label for="primeiroNome">Nome completo</label>
+							<input
+								type="text"
+								id="primeiroNome"
+								name="first_name"
+								value="{{ user.first_name }}"
+								required
+							/>
+						</div>
+
+						<div class="grupoFormulario">
+							<label for="email">Email</label>
+							<input
+								type="email"
+								id="email"
+								name="email"
+								value="{{ user.email }}"
+								required
+							/>
+						</div>
+
+						<div class="grupoFormulario">
+							<span class="labelBloco">Gênero</span>
+							<div class="linhaRadioGenero">
+								<label class="opcaoRadio">
+									<input
+										type="radio"
+										name="genero"
+										value="M"
+										{% if perfil.genero == "M" %}checked{% endif %}
+									/>
+									Homem
+								</label>
+								<label class="opcaoRadio">
+									<input
+										type="radio"
+										name="genero"
+										value="F"
+										{% if perfil.genero == "F" %}checked{% endif %}
+									/>
+									Mulher
+								</label>
+							</div>
+							<small>Usado para personalizar mensagens de boas-vindas.</small>
+						</div>
+
+						<div class="linhaFormulario">
+							<div class="grupoFormulario">
+								<label for="telefonePerfil">Número de telefone</label>
+								<input
+									id="id_telefone"
+									type="tel"
+									name="telefone"
+									placeholder="(85) 99999-9999"
+									maxlength="15"
+									inputmode="numeric"
+									value="{{ request.user.perfil.telefone|default:'' }}"
+								/>
+							</div>
+
+							<div class="grupoFormulario">
+								<label for="bairro">Bairro</label>
+								<input
+									type="text"
+									id="bairro"
+									name="bairro"
+									value="{{ request.user.perfil.bairro|default:'' }}"
+									placeholder="Ex: Jangurussu"
+								/>
+							</div>
+						</div>
+
+						<div class="grupoFormulario">
+							<label for="enderecoConta">Cidade / endereço</label>
+							<input
+								type="text"
+								id="enderecoConta"
+								name="endereco"
+								value="{{ request.user.perfil.endereco|default:'' }}"
+								placeholder="Fortaleza"
+							/>
+						</div>
+
+						<div class="grupoFormulario">
+							<label for="bioConta">Bio</label>
+							<textarea
+								id="bioConta"
+								name="bio"
+								rows="4"
+								placeholder="Conte um pouco sobre você"
+							>
+{{ request.user.perfil.bio|default:'' }}</textarea
+							>
+						</div>
+
+						<button type="submit" class="botao botaoPrimario">
+							✓ Salvar alterações
+						</button>
+					</form>
+				</div>
+
+				<div class="conteudoAba" id="aba-seguranca">
+					<form
+						method="POST"
+						class="formulario formSegurancaSenha"
+						style="max-width: 600px"
+					>
+						{% csrf_token %}
+						<input type="hidden" name="alterar_senha" value="1" />
+				
+						<h2 class="tituloSubform">Alterar senha</h2>
+				
+						<div class="grupoFormulario">
+							<label for="senhaAtual">Senha atual</label>
+				
+							<div class="campoSenha">
+								<input
+									type="password"
+									id="senhaAtual"
+									name="senha_atual"
+									required
+									autocomplete="current-password"
+								/>
+				
+								<button
+									type="button"
+									class="botaoMostrarSenha"
+									onclick="toggleSenha('senhaAtual', this)"
+								>
+									👁
+								</button>
+							</div>
+						</div>
+				
+						<div class="grupoFormulario">
+							<label for="novaSenha">Nova senha</label>
+				
+							<div class="campoSenha">
+								<input
+									type="password"
+									id="novaSenha"
+									name="nova_senha"
+									required
+									minlength="8"
+									autocomplete="new-password"
+								/>
+				
+								<button
+									type="button"
+									class="botaoMostrarSenha"
+									onclick="toggleSenha('novaSenha', this)"
+								>
+									👁
+								</button>
+							</div>
+						</div>
+				
+						<div class="grupoFormulario">
+							<label for="confirmarSenha">Confirmar nova senha</label>
+				
+							<div class="campoSenha">
+								<input
+									type="password"
+									id="confirmarSenha"
+									name="confirmar_senha"
+									required
+									minlength="8"
+									autocomplete="new-password"
+								/>
+				
+								<button
+									type="button"
+									class="botaoMostrarSenha"
+									onclick="toggleSenha('confirmarSenha', this)"
+								>
+									👁
+								</button>
+							</div>
+						</div>
+				
+						<button type="submit" class="botao botaoPrimario">
+							✓ Alterar senha
+						</button>
+					</form>
+				
+					<form
+						method="POST"
+						class="formulario formSegurancaChave"
+						style="max-width: 600px; margin-top: 2rem;"
+					>
+						{% csrf_token %}
+				
+						<input
+							type="hidden"
+							name="form_conta"
+							value="chave_recuperacao"
+						/>
+				
+						<h2 class="tituloSubform">
+							Chave caso esqueça a senha
+						</h2>
+				
+						<p class="textoAjudaForm">
+							Para recuperar a senha na tela de login.
+							Guarde em local seguro.
+						</p>
+				
+						<div class="grupoFormulario">
+							<label for="nova_chave_recuperacao_conta">
+								Nova chave
+							</label>
+				
+							<div class="campoSenha">
+								<input
+									type="password"
+									id="nova_chave_recuperacao_conta"
+									name="nova_chave_recuperacao"
+									required
+									minlength="3"
+									maxlength="64"
+									autocomplete="off"
+								/>
+				
+								<button
+									type="button"
+									class="botaoMostrarSenha"
+									onclick="toggleSenha('nova_chave_recuperacao_conta', this)"
+								>
+									👁
+								</button>
+							</div>
+						</div>
+				
+						<div class="grupoFormulario">
+							<label for="senha_para_alterar_chave_conta">
+								Senha atual
+							</label>
+				
+							<div class="campoSenha">
+								<input
+									type="password"
+									id="senha_para_alterar_chave_conta"
+									name="senha_para_alterar_chave"
+									required
+									autocomplete="current-password"
+								/>
+				
+								<button
+									type="button"
+									class="botaoMostrarSenha"
+									onclick="toggleSenha('senha_para_alterar_chave_conta', this)"
+								>
+									👁
+								</button>
+							</div>
+						</div>
+				
+						<button type="submit" class="botao botaoPrimario">
+							Atualizar chave
+						</button>
+					</form>
+				</div>
+			</section>
+		</main>
+
+		<div class="modal" id="modalContato">
+			<div class="conteudoModal">
+				<button class="fecharModal" onclick="fecharModalContato()">×</button>
+
+				<div class="cabecalhoModal">
+					<h2>Entrar em Contato</h2>
+					<p class="subtitulo">Escolha como quer se comunicar</p>
+				</div>
+
+				<div class="containerContatos">
+					<button
+						class="botaoContato"
+						id="botaoWhatsapp"
+						onclick="abrirWhatsapp()"
+					>
+						<span class="iconeContato">💬</span>
+						<span class="textoContato">WhatsApp</span>
+					</button>
+
+					<button class="botaoContato" id="botaoEmail" onclick="abrirEmail()">
+						<span class="iconeContato">✉️</span>
+						<span class="textoContato">Email</span>
+					</button>
+				</div>
+
+				<p class="avisoContato">
+					Você será redirecionado para o aplicativo ou cliente de email da
+					pessoa responsável
+				</p>
+			</div>
+		</div>
+
+		<div class="modal" id="modalDeletar">
+			<div class="conteudoModal modalPequeno">
+				<button class="fecharModal" onclick="fecharModalDeletar()">×</button>
+
+				<div class="cabecalhoModal">
+					<h2 id="deleteModalHeading">Deletar Anúncio</h2>
+				</div>
+
+				<p class="textoAviso">
+					Tem certeza que deseja deletar <strong id="tituloDelete"></strong>?
+				</p>
+				<p class="textoInfo">Esta ação não pode ser desfeita.</p>
+
+				<form
+					method="POST"
+					id="formularioDeletar"
+					class="formulario"
+					style="margin-top: 2rem"
+				>
+					{% csrf_token %}
+					<div class="acoesFormulario">
+						<button type="submit" class="botao botaoDanger">
+							🗑️ Deletar Permanentemente
+						</button>
+						<button
+							type="button"
+							class="botao botaoSecundario"
+							onclick="fecharModalDeletar()"
+						>
+							Cancelar
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="modal" id="modalEdicao">
+			<div class="conteudoModal">
+				<button class="fecharModal" onclick="fecharModalEdicao()">×</button>
+
+				<div class="cabecalhoModal">
+					<h2>Editar Anúncio</h2>
+					<p class="subtitulo">Atualize as informações do seu anúncio</p>
+				</div>
+
+				<form
+					method="POST"
+					id="formularioEdicao"
+					class="formulario"
+					enctype="multipart/form-data"
+				>
+					{% csrf_token %}
+
+					<!-- Campos ocultos necessários para o backend -->
+					<input type="hidden" id="edicaoCategoria" name="categoria" />
+					<input type="hidden" id="edicaoTipo" name="tipo" />
+
+					<div class="grupoFormulario">
+						<label for="edicaoTitulo">Título</label>
+						<input
+							type="text"
+							id="edicaoTitulo"
+							name="titulo"
+							required
+							maxlength="200"
+						/>
+					</div>
+
+					<div class="grupoFormulario">
+						<label for="edicaoDescricao">Descrição</label>
+						<textarea
+							id="edicaoDescricao"
+							name="descricao"
+							required
+							rows="4"
+							maxlength="1000"
+						></textarea>
+					</div>
+
+					<div class="linhaFormulario">
+						<div class="grupoFormulario">
+							<label for="edicaoLocalizacao">Localização</label>
+							<input
+								type="text"
+								id="edicaoLocalizacao"
+								name="localizacao"
+								required
+							/>
+						</div>
+
+						<div class="grupoFormulario">
+							<label for="edicaoTelefone">Número de telefone</label>
+							<input
+								type="tel"
+								id="edicaoTelefone"
+								name="telefone_contato"
+								required
+								maxlength="15"
+								inputmode="numeric"
+								placeholder="(85) 99999-9999"
+							/>
+						</div>
+					</div>
+
+					<div id="camposDinamicosEdicao"></div>
+
+					<div class="acoesFormulario">
+						<button type="submit" class="botao botaoPrimario">
+							✓ Salvar Alterações
+						</button>
+						<!-- privacy toggle moved to per-item controls -->
+						<button
+							type="button"
+							class="botao botaoSecundario"
+							onclick="fecharModalEdicao()"
+						>
+							Cancelar
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="modal" id="modalEdicaoAula">
+			<div class="conteudoModal">
+				<button class="fecharModal" onclick="fecharModalEdicaoAula()">×</button>
+
+				<div class="cabecalhoModal">
+					<h2>Editar Aula</h2>
+					<p class="subtitulo">Atualize as informações da sua aula</p>
+				</div>
+
+				<form
+					method="POST"
+					id="formularioEdicaoAula"
+					class="formulario"
+					enctype="multipart/form-data"
+				>
+					{% csrf_token %}
+
+					<div class="grupoFormulario">
+						<label for="edicaoAulaTitulo">Título</label>
+						<input
+							type="text"
+							id="edicaoAulaTitulo"
+							name="titulo"
+							required
+							maxlength="200"
+						/>
+					</div>
+
+					<div class="grupoFormulario">
+						<label for="edicaoAulaDescricao">Descrição</label>
+						<textarea
+							id="edicaoAulaDescricao"
+							name="descricao"
+							required
+							rows="4"
+							maxlength="2000"
+						></textarea>
+					</div>
+
+					<div class="grupoFormulario">
+						<label for="edicaoAulaCategoria">Categoria</label>
+						<input
+							type="text"
+							id="edicaoAulaCategoria"
+							name="categoria"
+							required
+							maxlength="100"
+						/>
+					</div>
+
+					<div class="grupoFormulario">
+						<label for="edicaoAulaConteudo">Conteúdo</label>
+						<textarea
+							id="edicaoAulaConteudo"
+							name="conteudo"
+							rows="6"
+							maxlength="50000"
+						></textarea>
+					</div>
+
+					<div class="grupoFormulario">
+						<label for="edicaoAulaUrlVideo">Link do YouTube (opcional)</label>
+						<input
+							type="url"
+							id="edicaoAulaUrlVideo"
+							name="url_video"
+							maxlength="500"
+							placeholder="https://www.youtube.com/..."
+						/>
+					</div>
+
+					<div class="grupoFormulario">
+						<label for="edicaoAulaArquivoVideo">Ou enviar vídeo (MP4/WebM)</label>
+						<input
+							type="file"
+							id="edicaoAulaArquivoVideo"
+							name="arquivo_video"
+							accept="video/mp4,video/webm,.mp4,.webm"
+						/>
+						<small>
+							Tamanho máximo: 1GB. Formatos aceitos: MP4 e WebM.
+						</small>
+					</div>
+
+					<div class="linhaFormulario">
+						<div class="grupoFormulario">
+							<label for="edicaoAulaLocalizacao">Local (opcional)</label>
+							<input
+								type="text"
+								id="edicaoAulaLocalizacao"
+								name="localizacao"
+								maxlength="255"
+							/>
+						</div>
+						<div class="grupoFormulario">
+							<label for="edicaoAulaHorario">Horário (opcional)</label>
+							<input
+								type="text"
+								id="edicaoAulaHorario"
+								name="horario"
+								maxlength="100"
+							/>
+						</div>
+					</div>
+
+					<div class="grupoFormulario">
+						<label for="edicaoAulaFoto">Imagem de capa</label>
+						<input
+							type="file"
+							id="edicaoAulaFoto"
+							name="foto"
+							accept="image/*"
+						/>
+						<small>
+							Máximo 10MB. Formatos aceitos: JPG, JPEG, PNG, GIF, WEBP, BMP, TIFF, SVG, ICO e AVIF.
+						</small>
+					</div>
+
+					<div class="acoesFormulario">
+						<button type="submit" class="botao botaoPrimario">
+							✓ Salvar Alterações
+						</button>
+						<button
+							type="button"
+							class="botao botaoSecundario"
+							onclick="fecharModalEdicaoAula()"
+						>
+							Cancelar
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="modal" id="modalErro">
+			<div class="conteudoModal modalPequeno">
+				<button class="fecharModal" onclick="fecharModalErro()">×</button>
+
+				<div class="cabecalhoModal">
+					<h2>⚠️ Erro</h2>
+				</div>
+
+				<p class="mensagemErro" id="textoErro"></p>
+
+				<div class="acoesFormulario">
+					<button
+						type="button"
+						class="botao botaoPrimario"
+						onclick="fecharModalErro()"
+					>
+						Entendi
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="modal" id="modalDenuncia">
+			<div class="conteudoModal">
+				<button
+					type="button"
+					class="fecharModal"
+					onclick="fecharModalDenuncia()"
+				>
+					×
+				</button>
+				<div class="cabecalhoModal">
+					<h2>Registrar denúncia</h2>
+					<p class="subtitulo">
+						Descreva o problema. Denúncias falsas ou repetidas podem ser
+						ignoradas.
+					</p>
+				</div>
+				<form id="formularioDenuncia" class="formulario">
+					{% csrf_token %}
+					<input type="hidden" name="tipo" id="denunciaTipo" />
+					<input type="hidden" name="objeto_id" id="denunciaObjetoId" />
+					<div class="grupoFormulario">
+						<label for="denunciaMotivo">Motivo</label>
+						<select id="denunciaMotivo" name="motivo" required>
+							<option value="">Selecione</option>
+							<option value="spam">Spam ou propaganda</option>
+							<option value="ofensa">Ofensas ou assédio</option>
+							<option value="enganoso">Conteúdo enganoso ou ilegal</option>
+							<option value="outro">Outro</option>
+						</select>
+					</div>
+					<div class="grupoFormulario">
+						<label for="denunciaDescricao"
+							>Descrição (mín. 10 caracteres)</label
+						>
+						<textarea
+							id="denunciaDescricao"
+							name="descricao"
+							required
+							rows="5"
+							minlength="10"
+							maxlength="2000"
+						></textarea>
+					</div>
+					<div class="acoesFormulario">
+						<button type="submit" class="botao botaoPrimario">
+							Enviar denúncia
+						</button>
+						<button
+							type="button"
+							class="botao botaoSecundario"
+							onclick="fecharModalDenuncia()"
+						>
+							Cancelar
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<script src="{% static 'js/pagPrincipal.js' %}"></script>
+		<script src="{% static 'js/formatador-telefone.js' %}"></script>
+	</body>
+</html>

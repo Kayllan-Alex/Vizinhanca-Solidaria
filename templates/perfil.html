@@ -1,0 +1,512 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>
+			{{ usuario_perfil.get_short_name|default:usuario_perfil.username }} —
+			Perfil
+		</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="{% static 'css/pagPrincipal.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/perfil.css' %}" />
+		<link
+			rel="stylesheet"
+			href="{% static 'css/pagPrincipal_melhorias.css' %}"
+		/>
+		<link rel="icon" href="{% static 'img/icon.png' %}" type="image/x-icon" />
+	</head>
+	<body class="paginaPerfil com-nav-fixa-topo">
+		<div class="perfilBarraTopo">
+			<a
+				href="{% url 'principal' %}?secao=inicio"
+				class="perfilBtnVoltar"
+				aria-label="Voltar para o painel"
+			>
+				←
+			</a>
+
+			<div class="perfilBarraTopoAcoes">
+				<button
+					type="button"
+					class="alternadorTema perfilBtnTema"
+					id="botaoTemaMobile"
+					onclick="alternarTemaGlobal()"
+					title="Alternar tema"
+					aria-label="Alternar tema"
+				>
+					🌙
+				</button>
+			</div>
+		</div>
+		<script src="{% static 'js/tema-global.js' %}"></script>
+		<nav class="barraNavegacao vs-nav-site" aria-label="Navegação">
+			<div class="containerNavegacao">
+				<a href="{% url 'principal' %}?secao=inicio" class="textoMarca"
+					>← Painel</a
+				>
+				<div class="acoesNavegacao">
+					<button
+						type="button"
+						class="alternadorTema"
+						id="botaoTema"
+						onclick="alternarTemaGlobal()"
+						title="Alternar tema"
+					>
+						🌙
+					</button>
+					{% if eh_meu_perfil %}
+					<a href="{% url 'principal' %}?secao=perfil" class="botaoNavPainel"
+						>Minha conta</a
+					>
+					<a href="{% url 'logout' %}" class="botaoSair">Sair</a>
+					{% elif not user.is_authenticated %}
+					<a href="{% url 'login' %}" class="botaoSair">Entrar</a>
+					{% endif %}
+				</div>
+			</div>
+		</nav>
+
+		<main class="containerPrincipal perfilContainer">
+			{% if messages %}
+			<div class="containerAlertas">
+				{% for message in messages %}
+				<div
+					class="alerta {% if 'error' in message.tags %}alerta-error{% elif 'success' in message.tags %}alerta-success{% else %}alerta-info{% endif %}"
+				>
+					<span class="iconeAlerta">
+						{% if 'success' in message.tags %}✓{% elif 'error' in message.tags
+						%}✕{% else %}ℹ{% endif %}
+					</span>
+					<span class="mensagemAlerta">{{ message }}</span>
+					<button
+						type="button"
+						class="fecharAlerta"
+						onclick="this.parentElement.remove()"
+					>
+						×
+					</button>
+				</div>
+				{% endfor %}
+			</div>
+			{% endif %}
+
+			<section class="cartaoPerfilTopo">
+				<div class="perfilTopoFoto">
+					{% if perfil.foto_perfil %}
+					<img
+						src="{{ perfil.foto_perfil.url }}"
+						alt=""
+						class="fotoPerfilGrande"
+					/>
+					{% else %}
+					<div class="fotoPerfilGrande placeholder">
+						{{ usuario_perfil.username|make_list|first|upper }}
+					</div>
+					{% endif %}
+				</div>
+				<div class="perfilTopoInfo">
+					<h1>
+						{{ usuario_perfil.get_short_name|default:usuario_perfil.username }}
+					</h1>
+					<p class="perfilUsername">@{{ usuario_perfil.username }}</p>
+					<div
+						class="perfilNotaDestaque"
+						title="Média das avaliações do perfil"
+					>
+						<div class="perfilNotaNumero">
+							{{ media_avaliacoes|floatformat:1 }}
+							<span class="perfilNotaEstrela">★</span>
+						</div>
+						<div class="perfilNotaSub">Nota na comunidade</div>
+						<div class="perfilMeta perfilMetaNota">
+							{{ avaliacoes_perfil|length }} avaliação(ões)
+						</div>
+					</div>
+					{% if perfil.bairro %}
+					<p class="perfilLinha">
+						<span class="iconeMeta">📍</span>
+						{{ perfil.bairro }} {% if perfil.endereco %} — {{ perfil.endereco }}
+						{% endif %}
+					</p>
+					{% endif %} {% if perfil.bio %}
+					<p class="perfilBio">{{ perfil.bio }}</p>
+					{% endif %} {% if eh_meu_perfil %}
+					<p class="perfilEditarConta">
+						<a
+							href="{% url 'principal' %}?secao=perfil"
+							class="botao botaoPrimario"
+						>
+							Editar em Minha conta
+						</a>
+					</p>
+					{% endif %} {% if eh_meu_perfil and perfil.telefone %}
+					<p class="perfilLinha">
+						<span class="iconeMeta">📱</span>
+						{{ perfil.telefone }}
+					</p>
+					{% endif %}
+					<div class="perfilAcoesTopo">
+						{% if not eh_meu_perfil %}
+						<button
+							type="button"
+							class="botao botaoSecundario"
+							onclick="abrirModalAvaliacao('{{ usuario_perfil.username|escapejs }}', '{{ usuario_perfil.get_short_name|default:usuario_perfil.username|escapejs }}')"
+						>
+							Avaliar
+						</button>
+						<button
+							type="button"
+							class="botao botaoPerigoSuave"
+							onclick="abrirModalDenuncia('perfil', {{ usuario_perfil.pk }})"
+						>
+							Denunciar perfil
+						</button>
+						{% endif %}
+					</div>
+				</div>
+			</section>
+
+			<section class="secaoPerfilBloco">
+				<h2>Avaliações recebidas</h2>
+				{% if avaliacoes_perfil %}
+				<ul class="listaAvaliacoes">
+					{% for av in avaliacoes_perfil %}
+					<li class="itemAvaliacao">
+						<div class="itemAvaliacaoCabecalho">
+							<a
+								href="{% url 'perfil_username' av.avaliador.username %}"
+								class="linkPerfilMini"
+							>
+								{% if av.avaliador.perfil.foto_perfil %}
+								<img
+									src="{{ av.avaliador.perfil.foto_perfil.url }}"
+									alt=""
+									class="avatarMini"
+								/>
+								{% else %}
+								<span class="avatarMini placeholder">
+									{{ av.avaliador.username|make_list|first|upper }}
+								</span>
+								{% endif %}
+
+								<span>
+									{{ av.avaliador.first_name|default:av.avaliador.username }}
+								</span>
+							</a>
+							<span class="notaBadge">{{ av.nota }} ★</span>
+						</div>
+						<p class="comentarioAvaliacao">{{ av.comentario }}</p>
+						<time class="dataAvaliacao" datetime="{{ av.criado_em|date:'c' }}"
+							>{{ av.criado_em|date:"d/m/Y H:i" }}</time
+						>
+					</li>
+					{% endfor %}
+				</ul>
+				{% else %}
+				<p class="textoSuave">Ainda não há avaliações neste perfil.</p>
+				{% endif %}
+			</section>
+			<section class="secaoPerfilBloco">
+				<h2>Anúncios ativos</h2>
+
+				{% if anuncios %}
+				<div class="gradeAnuncios perfilGradeAnuncios">
+					{% for anuncio in anuncios %}
+					<div class="cartaoAnuncio" data-categoria="{{ anuncio.categoria }}">
+						<div class="linhaAutorAnuncio">
+							<a
+								href="{% url 'perfil_username' anuncio.usuario.username %}"
+								class="autorAnuncio"
+							>
+								{% if anuncio.usuario.perfil.foto_perfil %}
+								<img
+									src="{{ anuncio.usuario.perfil.foto_perfil.url }}"
+									alt=""
+									class="fotoAutorMini"
+								/>
+								{% else %}
+								<span class="fotoAutorMini placeholder">
+									{{ anuncio.usuario.username|make_list|first|upper }}
+								</span>
+								{% endif %}
+
+								<span class="nomeAutorAnuncio">
+									{% if anuncio.usuario.get_short_name %} {{
+									anuncio.usuario.get_short_name }} {% else %} {{
+									anuncio.usuario.username }} {% endif %}
+								</span>
+							</a>
+
+							{% if anuncio.usuario_id != user.id %}
+							<button
+								type="button"
+								class="botaoDenunciaMini"
+								onclick="abrirModalDenuncia('anuncio', {{ anuncio.id }})"
+							>
+								Denunciar
+							</button>
+							{% endif %}
+						</div>
+
+						<div class="cabecalhoAnuncio">
+							<h3>{{ anuncio.titulo }}</h3>
+							<span class="distintivo"
+								>{{ anuncio.get_categoria_display }}</span
+							>
+						</div>
+
+						{% if anuncio.foto %}
+						<div class="imagemAnuncioContainer">
+							<img
+								src="{{ anuncio.foto.url }}"
+								alt="{{ anuncio.titulo }}"
+								class="imagemAnuncio"
+							/>
+						</div>
+						{% endif %}
+
+						<p class="descricaoAnuncio">
+							{{ anuncio.descricao|truncatewords:25 }}
+						</p>
+
+						<div class="metadadosAnuncio">
+							<div class="itemMeta">
+								<span class="iconeMeta">📍</span>
+								<span>{{ anuncio.localizacao }}</span>
+							</div>
+							<div class="itemMeta">
+								<span class="iconeMeta">🔄</span>
+								<span>{{ anuncio.get_tipo_display }}</span>
+							</div>
+						</div>
+						<button
+							type="button"
+							class="botao botaoSecundario largura-completa"
+							onclick="abrirModalContato(
+								{{ anuncio.id }},
+								'{{ nome|escapejs }}',
+								'{{ anuncio.usuario.email|escapejs }}',
+								'{{ anuncio.usuario.perfil.telefone|escapejs }}'
+							)"
+						>
+							Entrar em contato
+						</button>
+					</div>
+					{% endfor %}
+				</div>
+				{% else %}
+				<p class="textoSuave">Nenhum anúncio ativo.</p>
+				{% endif %}
+			</section>
+			<section class="secaoPerfilBloco">
+				<h2>Aulas publicadas</h2>
+
+				{% if aulas_publicadas %}
+				<div class="gradeAnuncios perfilGradeAulas">
+					{% for aula in aulas_publicadas %}
+					<div class="cartaoAnuncio">
+						{% if aula.foto %}
+						<a
+							href="{% url 'detalhe_aula' aula.pk %}"
+							class="cartaoAulaPerfilCapa"
+						>
+							<img src="{{ aula.foto.url }}" alt="{{ aula.titulo }}" />
+						</a>
+						{% else %}
+						<a
+							href="{% url 'detalhe_aula' aula.pk %}"
+							class="cartaoAulaPerfilCapaPlaceholder"
+						>
+							📚
+						</a>
+						{% endif %}
+
+						<div class="cabecalhoAnuncio">
+							<h3>{{ aula.titulo }}</h3>
+							<span class="distintivo">{{ aula.categoria }}</span>
+						</div>
+
+						{% if aula.descricao %}
+						<p class="descricaoAnuncio">
+							{{ aula.descricao|truncatewords:20 }}
+						</p>
+						{% endif %}
+
+						<div class="metadadosAnuncio">
+							{% if aula.localizacao %}
+							<div class="itemMeta">
+								<span class="iconeMeta">📍</span>
+								<span>{{ aula.localizacao }}</span>
+							</div>
+							{% endif %} {% if aula.horario %}
+							<div class="itemMeta">
+								<span class="iconeMeta">🕐</span>
+								<span>{{ aula.horario }}</span>
+							</div>
+							{% endif %}
+							<div class="itemMeta metaDataAula">
+								<span class="iconeMeta">📅</span>
+								<span>{{ aula.criado_em|date:"d/m/Y" }}</span>
+							</div>
+						</div>
+
+						<a
+							href="{% url 'detalhe_aula' aula.pk %}"
+							class="botao botaoPrimario largura-completa"
+						>
+							Assistir aula
+						</a>
+					</div>
+					{% endfor %}
+				</div>
+
+				{% else %}
+				<p class="textoSuave">Nenhuma aula publicada ainda.</p>
+				{% endif %}
+			</section>
+		</main>
+
+		<div class="modal" id="modalAvaliacao">
+			<div class="conteudoModal">
+				<button
+					type="button"
+					class="fecharModal"
+					onclick="fecharModalAvaliacao()"
+				>
+					×
+				</button>
+				<div class="cabecalhoModal">
+					<h2>Avaliar perfil</h2>
+					<p class="subtitulo" id="nomeUsuarioAvaliacao"></p>
+				</div>
+				<form id="formularioAvaliacao" class="formulario">
+					{% csrf_token %}
+					<input type="hidden" name="nota" id="notaAvaliacao" value="" />
+					<div class="grupoFormulario">
+						<label>Nota</label>
+						<div class="seletorEstrelas" id="seletorEstrelas">
+							{% for i in "12345" %}
+							<button
+								type="button"
+								class="estrela"
+								data-valor="{{ forloop.counter }}"
+								aria-label="{{ forloop.counter }} estrelas"
+							>
+								★
+							</button>
+							{% endfor %}
+						</div>
+					</div>
+					<div class="grupoFormulario">
+						<label for="comentarioAvaliacao">Comentário</label>
+						<textarea
+							id="comentarioAvaliacao"
+							name="comentario"
+							required
+							rows="4"
+							minlength="3"
+							maxlength="2000"
+						></textarea>
+					</div>
+					<div class="acoesFormulario">
+						<button type="submit" class="botao botaoPrimario">
+							Enviar avaliação
+						</button>
+						<button
+							type="button"
+							class="botao botaoSecundario"
+							onclick="fecharModalAvaliacao()"
+						>
+							Cancelar
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="modal" id="modalDenuncia">
+			<div class="conteudoModal">
+				<button
+					type="button"
+					class="fecharModal"
+					onclick="fecharModalDenuncia()"
+				>
+					×
+				</button>
+				<div class="cabecalhoModal">
+					<h2>Registrar denúncia</h2>
+					<p class="subtitulo">
+						Descreva o problema com clareza. Denúncias falsas podem resultar em
+						restrições à conta.
+					</p>
+				</div>
+				<form id="formularioDenuncia" class="formulario">
+					{% csrf_token %}
+					<input type="hidden" name="tipo" id="denunciaTipo" />
+					<input type="hidden" name="objeto_id" id="denunciaObjetoId" />
+					<div class="grupoFormulario">
+						<label for="denunciaMotivo">Motivo</label>
+						<select id="denunciaMotivo" name="motivo" required>
+							<option value="">Selecione</option>
+							<option value="spam">Spam ou propaganda</option>
+							<option value="ofensa">Ofensas ou assédio</option>
+							<option value="enganoso">Conteúdo enganoso ou ilegal</option>
+							<option value="outro">Outro</option>
+						</select>
+					</div>
+					<div class="grupoFormulario">
+						<label for="denunciaDescricao"
+							>Descrição (mín. 10 caracteres)</label
+						>
+						<textarea
+							id="denunciaDescricao"
+							name="descricao"
+							required
+							rows="5"
+							minlength="10"
+							maxlength="2000"
+						></textarea>
+					</div>
+					<div class="acoesFormulario">
+						<button type="submit" class="botao botaoPrimario">
+							Enviar denúncia
+						</button>
+						<button
+							type="button"
+							class="botao botaoSecundario"
+							onclick="fecharModalDenuncia()"
+						>
+							Cancelar
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="modal" id="modalErro">
+			<div class="conteudoModal modalPequeno">
+				<button type="button" class="fecharModal" onclick="fecharModalErro()">
+					×
+				</button>
+				<div class="cabecalhoModal"><h2>⚠️ Erro</h2></div>
+				<p class="mensagemErro" id="textoErro"></p>
+				<div class="acoesFormulario">
+					<button
+						type="button"
+						class="botao botaoPrimario"
+						onclick="fecharModalErro()"
+					>
+						Entendi
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<script src="{% static 'js/perfil.js' %}"></script>
+	</body>
+</html>

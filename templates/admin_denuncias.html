@@ -1,0 +1,278 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Denúncias — Administração</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="{% static 'css/nav-global.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/pagPrincipal.css' %}" />
+		<link rel="icon" href="{% static 'img/icon.png' %}" type="image/x-icon" />
+		<style>
+			.tabelaDenunciasWrap {
+				overflow-x: auto;
+				border-radius: var(--raioCantos);
+				border: 1px solid var(--borda);
+				background: var(--bgTerciario);
+			}
+
+			.tabelaDenuncias {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 0.875rem;
+				color: var(--textoPrimario);
+			}
+
+				.tabelaDenuncias thead {
+				background: var(--bgQuaternario);
+				border-bottom: 1px solid var(--borda);
+			}
+
+			.tabelaDenuncias th {
+				padding: 0.85rem 1rem;
+				text-align: left;
+				font-size: 0.75rem;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.6px;
+				color: var(--textoSecundario);
+				white-space: nowrap;
+			}
+
+			.tabelaDenuncias td {
+				padding: 0.85rem 1rem;
+				border-bottom: 1px solid var(--borda);
+				color: var(--textoPrimario);
+				vertical-align: top;
+			}
+
+			.tabelaDenuncias tbody tr:last-child td {
+				border-bottom: none;
+			}
+
+			.tabelaDenuncias tbody tr:hover {
+				background: rgba(212, 168, 83, 0.04);
+			}
+
+			.tdDescDenuncia {
+				max-width: 280px;
+				white-space: pre-wrap;
+				word-break: break-word;
+				color: var(--textoSecundario);
+				font-size: 0.825rem;
+			}
+
+			.tabelaDenuncias td[colspan] {
+				text-align: center;
+				padding: 3rem 1rem;
+				color: var(--textoSecundario);
+				font-size: 0.9rem;
+			}
+
+			@media (max-width: 640px) {
+				.tabelaDenunciasWrap {
+					border: none;
+					background: transparent;
+					overflow-x: visible;
+				}
+
+				.tabelaDenuncias thead {
+					display: none;
+				}
+
+				.tabelaDenuncias,
+				.tabelaDenuncias tbody,
+				.tabelaDenuncias tr {
+					display: block;
+					width: 100%;
+				}
+
+				.tabelaDenuncias tbody tr {
+					background: var(--bgTerciario);
+					border: 1px solid var(--borda);
+					border-radius: var(--raioCantos);
+					margin-bottom: 0.875rem;
+					padding: 1rem;
+				}
+
+				.tabelaDenuncias tbody tr:last-child {
+					margin-bottom: 0;
+				}
+
+				.tabelaDenuncias td {
+					display: flex;
+					gap: 0.5rem;
+					padding: 0.3rem 0;
+					border: none;
+					font-size: 0.85rem;
+					line-height: 1.5;
+				}
+
+				.tabelaDenuncias td::before {
+					content: attr(data-label);
+					font-size: 0.7rem;
+					font-weight: 600;
+					text-transform: uppercase;
+					letter-spacing: 0.5px;
+					color: var(--textoSecundario);
+					min-width: 80px;
+					flex-shrink: 0;
+					padding-top: 0.1rem;
+				}
+
+				.tdDescDenuncia {
+					max-width: 100%;
+				}
+			}
+
+			.badgeRestrito {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4rem;
+				padding: 0.3rem 0.75rem;
+				background: rgba(224, 85, 85, 0.12);
+				border: 1px solid rgba(224, 85, 85, 0.3);
+				border-radius: 999px;
+				color: var(--erro);
+				font-size: 0.75rem;
+				font-weight: 600;
+				letter-spacing: 0.4px;
+			}
+
+			.cabecalhoSecaoTopo {
+				display: flex;
+				align-items: center;
+				gap: 1rem;
+				flex-wrap: wrap;
+				margin-bottom: 0.35rem;
+			}
+
+				.botaoVoltarMobile {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35rem;
+				padding: 0.45rem 0.9rem;
+				background: transparent;
+				border: 1px solid var(--borda);
+				border-radius: var(--raioCantos);
+				color: var(--textoPrimario);
+				font-size: 0.85rem;
+				font-weight: 600;
+				text-decoration: none;
+				cursor: pointer;
+				transition: all 0.25s ease;
+				white-space: nowrap;
+			}
+
+			.botaoVoltarMobile:hover {
+				border-color: var(--destaque);
+				color: var(--destaque);
+			}
+		</style>
+	</head>
+	<body class="com-nav-fixa-topo">
+
+		<script src="{% static 'js/tema-global.js' %}"></script>
+
+		<div class="barraBotoesTopMobile">
+			<a href="{% url 'principal' %}" class="botaoVoltarMobile">← Painel</a>
+			<div style="display:flex;align-items:center;gap:0.35rem;">
+				<button
+					type="button"
+					class="alternadorTemaMobile"
+					onclick="alternarTemaGlobal()"
+					title="Alternar tema"
+				>
+					🌙
+				</button>
+				<button
+					type="button"
+					class="botaoSairMobile"
+					onclick="window.location.href='{% url 'logout' %}'"
+					title="Sair da conta"
+				>
+					Sair
+				</button>
+			</div>
+		</div>
+
+		<nav class="barraNavegacao vs-nav-site" aria-label="Administração">
+			<div class="containerNavegacao vs-nav-principal-inner">
+				<span class="textoMarca">🚨 Denúncias</span>
+				<div></div>
+				<div class="acoesNavegacao">
+					<button
+						type="button"
+						class="alternadorTema"
+						onclick="alternarTemaGlobal()"
+						id="botaoTema"
+						title="Alternar tema"
+					>
+						🌙
+					</button>
+					<a href="{% url 'principal' %}" class="botaoNavPainel">← Painel</a>
+					<a href="{% url 'logout' %}" class="botaoSair">Sair</a>
+				</div>
+			</div>
+		</nav>
+
+		<main class="containerPrincipal">
+
+			<div class="cabecalhoSecao">
+				<div class="cabecalhoSecaoTopo">
+					<h1>Área restrita</h1>
+					<span class="badgeRestrito">⚠ Admin only</span>
+				</div>
+				<p class="subtitulo">
+					Somente administradores. Lista das denúncias registradas na plataforma.
+				</p>
+			</div>
+
+			<div class="tabelaDenunciasWrap">
+				<table class="tabelaDenuncias">
+					<thead>
+						<tr>
+							<th>Data</th>
+							<th>Denunciante</th>
+							<th>Denunciado</th>
+							<th>Tipo</th>
+							<th>Motivo</th>
+							<th>Descrição</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for d in denuncias %}
+						<tr>
+							<td data-label="Data">{{ d.criado_em|date:"d/m/Y H:i" }}</td>
+							<td data-label="Denunciante">{{ d.denunciante.username }}</td>
+							<td data-label="Tipo">{{ d.get_tipo_display }}</td>
+							<td data-label="Denunciado">
+								{% if d.denunciado %}
+									<a href="{% url 'perfil_username' d.denunciado.username %}">
+										@{{ d.denunciado.username }}
+									</a>
+								{% else %}
+									Usuário removido
+								{% endif %}
+							</td>
+							<td data-label="Motivo">{{ d.get_motivo_display }}</td>
+							<td data-label="Descrição" class="tdDescDenuncia">{{ d.descricao }}</td>
+						</tr>
+						{% empty %}
+						<tr>
+							<td colspan="6">Nenhuma denúncia registrada ainda.</td>
+						</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+
+		</main>
+
+		<script src="{% static 'js/pagPrincipal.js' %}"></script>
+	</body>
+</html>

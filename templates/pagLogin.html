@@ -1,0 +1,417 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="description"
+			content="Faça login ou cadastro na Vizinhança Solidária"
+		/>
+		<title>Vizinhança Solidária - Entrar ou Cadastrar</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="{% static 'css/nav-global.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/pagLogin.css' %}" />
+		<link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+		<link rel="icon" href="{% static 'img/icon.png' %}" type="image/x-icon" />
+	</head>
+	<body class="com-nav-fixa-topo pag-login-body">
+		<script src="{% static 'js/tema-global.js' %}"></script>
+		<div class="bolha bolha-1" aria-hidden="true"></div>
+		<div class="bolha bolha-2" aria-hidden="true"></div>
+		<div class="bolha bolha-3" aria-hidden="true"></div>
+
+		<nav class="barraNavegacao vs-nav-site" aria-label="Navegação">
+			<div class="containerNavegacao">
+				<a href="{% url 'inicial' %}" class="textoMarca textoMarca--com-hover"
+					>← Vizinhança Solidária</a
+				>
+				<div class="acoesNavegacao">
+					<button
+						type="button"
+						class="alternadorTema"
+						onclick="alternarTemaGlobal()"
+						id="botaoTema"
+						title="Alternar tema"
+					>
+						🌙
+					</button>
+				</div>
+			</div>
+		</nav>
+
+		<div class="container">
+			<div class="logo">
+				<div class="logo-grande">🤝</div>
+				<h1>Vizinhança Solidária</h1>
+				<p>Conectando vizinhos, fortalecendo comunidades</p>
+			</div>
+
+			<div class="cartao">
+				<div class="abas">
+					<button type="button" class="aba ativa" data-aba="entrar">
+						Entrar
+					</button>
+					<button type="button" class="aba" data-aba="cadastrar">
+						Cadastrar
+					</button>
+				</div>
+
+				{% if messages %}
+				<div class="bloco-mensagens-login">
+					{% for message in messages %} {% with tags=message.tags %}
+					<div
+						class="mensagem-alerta {% if 'success' in tags %}mensagem-success{% elif 'error' in tags %}mensagem-error{% else %}mensagem-info{% endif %}"
+					>
+						<span class="iconeAlerta"
+							>{% if 'success' in tags %}✓{% elif 'error' in tags %}✕{% else
+							%}ℹ{% endif %}</span
+						>
+						<span class="mensagemTexto">{{ message }}</span>
+					</div>
+					{% endwith %} {% endfor %}
+				</div>
+				{% endif %}
+
+				<form
+					method="post"
+					action="{% url 'login' %}"
+					class="formulario ativo"
+					id="formulario-entrar"
+				>
+					{% csrf_token %}
+
+					<div class="grupo-formulario">
+						<label for="id_login_usuario">Nome de usuário</label>
+						<input
+							id="id_login_usuario"
+							type="text"
+							name="login_usuario"
+							placeholder="joaosilva"
+							required
+							value="{{ form_data.login_usuario|default:'' }}"
+						/>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_login_email">E-mail</label>
+						<input
+							id="id_login_email"
+							type="email"
+							name="login_email"
+							placeholder="seu@email.com"
+							required
+							value="{{ form_data.login_email|default:'' }}"
+						/>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_password">Senha</label>
+						<input
+							id="id_password"
+							type="password"
+							name="password"
+							placeholder="••••••••"
+							required
+						/>
+					</div>
+
+					<div class="esqueceu-senha">
+						<button
+							type="button"
+							class="link-modal-senha"
+							id="abrirModalRecuperar"
+						>
+							Esqueceu a senha?
+						</button>
+					</div>
+
+					<button type="submit" class="botao-envio">
+						Entrar na comunidade
+					</button>
+				</form>
+				<form
+					method="post"
+					action="{% url 'login' %}"
+					class="formulario"
+					id="formulario-cadastrar"
+				>
+					{% csrf_token %}
+
+					<div class="grupo-formulario">
+						<label for="id_first_name">Nome completo</label>
+						<input
+							id="id_first_name"
+							type="text"
+							name="first_name"
+							placeholder="João da Silva"
+							required
+							value="{{ form_data.first_name|default:'' }}"
+						/>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_username">Nome de usuário</label>
+						<input
+							id="id_username"
+							type="text"
+							name="username"
+							placeholder="joaosilva"
+							required
+							value="{{ form_data.username|default:'' }}"
+						/>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_email">E-mail</label>
+						<input
+							id="id_email"
+							type="email"
+							name="email"
+							placeholder="seu@email.com"
+							required
+							value="{{ form_data.email|default:'' }}"
+						/>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_telefone">Número de telefone</label>
+						<input
+							id="id_telefone"
+							type="tel"
+							name="telefone"
+							placeholder="(85) 99999-9999"
+							maxlength="15"
+							inputmode="numeric"
+							value="{{ form_data.telefone|default:'' }}"
+						/>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_endereco">Endereço</label>
+						<input
+							id="id_endereco"
+							type="text"
+							name="endereco"
+							placeholder="Rua, número"
+							required
+							value="{{ form_data.endereco|default:'' }}"
+						/>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_bairro">Bairro</label>
+						<input
+							id="id_bairro"
+							type="text"
+							name="bairro"
+							placeholder="Ex.: Pápicu"
+							required
+							value="{{ form_data.bairro|default:'' }}"
+						/>
+					</div>
+
+					<div class="grupo-formulario">
+						<fieldset class="fieldset-genero">
+							<legend class="label-bloco">Gênero</legend>
+
+							<div class="linha-radio-genero">
+								<label class="opcao-radio">
+									<input
+										type="radio"
+										name="genero"
+										value="M"
+										{%
+										if
+										form_data.genero=""
+										="M"
+										%}checked{%
+										endif
+										%}
+									/>
+									Homem
+								</label>
+
+								<label class="opcao-radio">
+									<input
+										type="radio"
+										name="genero"
+										value="F"
+										{%
+										if
+										form_data.genero=""
+										="F"
+										%}checked{%
+										endif
+										%}
+									/>
+									Mulher
+								</label>
+							</div>
+						</fieldset>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="entradaSenha">Senha</label>
+						<input
+							type="password"
+							name="password1"
+							placeholder="••••••••"
+							id="entradaSenha"
+							required
+						/>
+						<div class="barra-forca">
+							<div class="segmento-forca" id="senha-s1"></div>
+							<div class="segmento-forca" id="senha-s2"></div>
+							<div class="segmento-forca" id="senha-s3"></div>
+							<div class="segmento-forca" id="senha-s4"></div>
+						</div>
+						<small id="senhaTexto"></small>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_password2">Confirmar senha</label>
+						<input
+							id="id_password2"
+							type="password"
+							name="password2"
+							placeholder="••••••••"
+							required
+						/>
+						<div class="barra-forca">
+							<div class="segmento-forca" id="confirm-s1"></div>
+							<div class="segmento-forca" id="confirm-s2"></div>
+							<div class="segmento-forca" id="confirm-s3"></div>
+							<div class="segmento-forca" id="confirm-s4"></div>
+						</div>
+						<small id="confirmTexto"></small>
+					</div>
+
+					<div class="grupo-formulario">
+						<label for="id_chave_recuperacao">
+							Chave caso esqueça a senha
+						</label>
+
+						<input
+							id="id_chave_recuperacao"
+							type="text"
+							name="chave_recuperacao"
+							required
+							minlength="3"
+							maxlength="64"
+							autocomplete="off"
+							placeholder="Ex.: uma palavra que só você saiba"
+							value="{{ form_data.chave_recuperacao|default:'' }}"
+						/>
+
+						<div class="barra-forca">
+							<div class="segmento-forca" id="chave-s1"></div>
+							<div class="segmento-forca" id="chave-s2"></div>
+							<div class="segmento-forca" id="chave-s3"></div>
+							<div class="segmento-forca" id="chave-s4"></div>
+						</div>
+
+						<small id="chaveTexto"></small>
+
+						<small>
+							Usada para recuperar a senha nesta tela. Guarde em local seguro.
+						</small>
+					</div>
+
+					<button
+						type="submit"
+						name="cadastrar"
+						value="1"
+						class="botao-envio"
+						id="btnCadastrar"
+						disabled
+					>
+						Criar minha conta
+					</button>
+				</form>
+			</div>
+
+			<p class="nota-rodape">
+				Ao entrar, você concorda com nossa missão de<br />
+				<span>economia solidária e apoio mútuo</span> entre vizinhos 🌱
+			</p>
+		</div>
+
+		<div class="modal-recuperar" id="modalRecuperar" hidden>
+			<div class="modal-recuperar-backdrop"></div>
+			<div
+				class="modal-recuperar-conteudo"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="tituloModalRecuperar"
+			>
+				<button
+					type="button"
+					class="modal-recuperar-fechar"
+					data-fecha-modal
+					aria-label="Fechar"
+				>
+					×
+				</button>
+				<h2 id="tituloModalRecuperar">Recuperar senha</h2>
+				<p class="modal-recuperar-texto">
+					Informe seu usuário ou e-mail e a
+					<strong>chave caso esqueça senha</strong> cadastrada na sua conta.<br />
+					<strong>OBS:</strong> A validação da chave pode levar uns instantes
+					pois nosso banco de dados é muito extenso.
+				</p>
+				<div class="grupo-formulario">
+					<label for="rec_login">Usuário ou e-mail</label>
+					<input id="rec_login" type="text" autocomplete="username" />
+				</div>
+				<div class="grupo-formulario">
+					<label for="rec_chave">Chave de recuperação</label>
+					<input id="rec_chave" type="text" autocomplete="off" />
+				</div>
+				<div id="passoNovaSenha" hidden>
+					<div class="grupo-formulario">
+						<label for="rec_p1">Nova senha</label>
+						<input
+							id="rec_p1"
+							type="password"
+							autocomplete="new-password"
+							minlength="8"
+						/>
+					</div>
+					<div class="grupo-formulario">
+						<label for="rec_p2">Confirmar nova senha</label>
+						<input
+							id="rec_p2"
+							type="password"
+							autocomplete="new-password"
+							minlength="8"
+						/>
+					</div>
+				</div>
+				<p class="modal-recuperar-erro" id="recErro" hidden></p>
+				<p class="modal-recuperar-ok" id="recOk" hidden></p>
+				<div class="modal-recuperar-acoes">
+					<button
+						type="button"
+						class="botao-envio botao-secundario"
+						data-fecha-modal
+					>
+						Cancelar
+					</button>
+					<button type="button" class="botao-envio" id="recBtnValidar">
+						Validar chave
+					</button>
+					<button type="button" class="botao-envio" id="recBtnSalvar" hidden>
+						Redefinir senha
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<script src="{% static 'js/pagLogin.js' %}"></script>
+		<script src="{% static 'js/formatador-telefone.js' %}"></script>
+	</body>
+</html>
