@@ -1,60 +1,57 @@
-# 🏘️ Vizinhança Solidária
+# Vizinhança Solidária
 
-O **Vizinhança Solidária** é uma plataforma web desenvolvida com Django que tem como objetivo aproximar pessoas de uma mesma comunidade por meio do compartilhamento de conhecimento, divulgação de oportunidades e fortalecimento da colaboração entre vizinhos.
+O **Vizinhança Solidária** é uma plataforma web desenvolvida com **Django** para facilitar a comunicação e a colaboração entre pessoas de uma mesma comunidade.
 
-A plataforma foi criada para servir como um ambiente digital onde qualquer pessoa pode publicar anúncios, oferecer aulas, compartilhar habilidades e contribuir para o desenvolvimento coletivo da comunidade.
-
----
-
-# 📖 Visão Geral
-
-Em muitas comunidades existem pessoas que desejam ensinar, ajudar ou divulgar oportunidades, mas não possuem um espaço adequado para isso.
-
-O Vizinhança Solidária busca resolver esse problema oferecendo uma plataforma centralizada que conecta moradores, facilitando a troca de conhecimento, serviços e informações relevantes.
-
-A proposta é transformar a tecnologia em uma ferramenta de inclusão, aprendizado e cooperação social.
+A ideia do projeto é criar um espaço onde os moradores possam publicar anúncios, divulgar oportunidades, oferecer aulas e compartilhar conhecimentos e habilidades.
 
 ---
 
-# ✨ Funcionalidades
+# Sobre o projeto
 
-## 👤 Sistema de Usuários
+O projeto surgiu a partir da ideia de reunir, em um único lugar, informações e oportunidades que podem ser úteis para os moradores de uma comunidade.
 
-* Cadastro de contas
-* Login seguro
-* Autenticação de usuários
-* Gerenciamento de perfil
+Por meio da plataforma, os usuários podem criar publicações, compartilhar conteúdos e oferecer aulas ou conhecimentos para outras pessoas.
+
+---
+
+# Funcionalidades
+
+## Usuários
+
+* Cadastro de usuários
+* Login e logout
+* Autenticação
+* Perfil de usuário
 * Controle de permissões
 
-## 📢 Sistema de Anúncios
+## Anúncios
 
-* Publicação de anúncios
-* Edição de anúncios
-* Exclusão de anúncios
-* Controle de visibilidade (Público/Privado)
+* Criar anúncios
+* Editar anúncios
+* Excluir anúncios
+* Definir anúncio como público ou privado
 * Página individual para cada anúncio
-* Exibição organizada na página principal
+* Exibição dos anúncios na página principal
 
-## 🎓 Sistema de Aulas
+## Aulas
 
-* Criação de aulas
-* Publicação de conteúdos educacionais
-* Edição e exclusão de aulas
-* Controle de visibilidade (Público/Privado)
-* Página exclusiva para cada aula
+* Criar aulas
+* Publicar conteúdos
+* Editar e excluir aulas
+* Definir aulas como públicas ou privadas
+* Página individual para cada aula
 * Organização por categorias e interesses
 
-## 🎨 Interface Moderna
+## Interface
 
-* Design responsivo
-* Compatível com dispositivos móveis
-* Navegação intuitiva
-* Estrutura otimizada para experiência do usuário
-* Componentes visuais desenvolvidos com HTML, CSS e JavaScript
+* Layout responsivo
+* Compatibilidade com celulares e computadores
+* Navegação simples
+* HTML, CSS e JavaScript para a interface
 
 ---
 
-# 🛠️ Tecnologias Utilizadas
+# Tecnologias utilizadas
 
 ## Backend
 
@@ -67,39 +64,37 @@ A proposta é transformar a tecnologia em uma ferramenta de inclusão, aprendiza
 * CSS3
 * JavaScript
 
-## Banco de Dados
+## Banco de dados
 
 * PostgreSQL
 * Neon Database
 
-## Controle de Versão
+## Controle de versão
 
 * Git
 * GitHub
 
 ---
 
-# 🏗️ Arquitetura
+# Estrutura do projeto
 
-O sistema utiliza a arquitetura **MVT (Model-View-Template)** do Django.
+O projeto utiliza o padrão **MVT (Model-View-Template)** do Django.
 
-### Models
+## Models
 
-Responsáveis pela estrutura e persistência dos dados.
+Responsáveis pelos modelos do banco de dados e pela organização das informações armazenadas.
 
-### Views
+## Views
 
-Responsáveis pelas regras de negócio e processamento das requisições.
+Responsáveis por receber as requisições, executar as regras da aplicação e retornar as respostas.
 
-### Templates
+## Templates
 
-Responsáveis pela renderização das páginas e interação com os usuários.
-
-Essa separação facilita a manutenção, escalabilidade e organização do código.
+Responsáveis pela parte visual da aplicação e pela apresentação dos dados para o usuário.
 
 ---
 
-# 📂 Estrutura do Projeto
+# Estrutura
 
 ```text
 Vizinhanca-Solidaria/
@@ -126,16 +121,16 @@ Vizinhanca-Solidaria/
 
 ---
 
-# ⚙️ Instalação
+# Como executar o projeto
 
-## 1. Clonar o repositório
+## 1. Clone o repositório
 
 ```bash
 git clone URL_DO_REPOSITORIO
 cd Vizinhanca-Solidaria
 ```
 
-## 2. Criar ambiente virtual
+## 2. Crie um ambiente virtual
 
 ### Windows
 
@@ -151,43 +146,35 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-## 3. Instalar dependências
+## 3. Instale as dependências
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## 4. Configurar variáveis de ambiente
+## 4. Configure as variáveis de ambiente
 
-Crie um arquivo `.env` na raiz do projeto.
-
-Exemplo:
+Crie um arquivo `.env` na raiz do projeto:
 
 ```env
 SECRET_KEY=sua_chave_secreta
-
 DEBUG=True
-
 DATABASE_URL=sua_url_do_neon
 ```
 
----
-
-## 5. Aplicar migrações
+## 5. Execute as migrações
 
 ```bash
 python manage.py migrate
 ```
 
----
-
-## 6. Executar o servidor
+## 6. Inicie o servidor
 
 ```bash
 python manage.py runserver
 ```
 
-Acesse:
+Depois, acesse:
 
 ```text
 http://127.0.0.1:8000
@@ -195,58 +182,56 @@ http://127.0.0.1:8000
 
 ---
 
-# 🌎 Impacto Social
+# Objetivo do projeto
 
-O Vizinhança Solidária foi idealizado para estimular:
+O principal objetivo do Vizinhança Solidária é facilitar a troca de informações e conhecimentos entre moradores.
 
-* Cooperação comunitária
-* Compartilhamento de conhecimento
-* Inclusão digital
-* Aprendizado colaborativo
-* Divulgação de oportunidades locais
-* Fortalecimento dos laços entre moradores
-
-A plataforma demonstra como a tecnologia pode ser utilizada para gerar benefícios reais dentro de uma comunidade.
+A plataforma pode ser utilizada, por exemplo, para divulgar uma aula, oferecer algum conhecimento, anunciar uma oportunidade ou compartilhar informações que possam ser úteis para outras pessoas da comunidade.
 
 ---
 
-# 🚀 Possíveis Evoluções
+# Próximas funcionalidades
 
-* Sistema de mensagens privadas
+Algumas funcionalidades que podem ser adicionadas futuramente:
+
+* Mensagens privadas
 * Sistema de avaliações
 * Chat em tempo real
-* Notificações instantâneas
+* Notificações
 * Sistema de favoritos
 * Integração com mapas
 * Aplicativo mobile
-* Sistema de recomendações baseado em interesses
-* Painel administrativo avançado
-* Integração com inteligência artificial
+* Recomendações baseadas nos interesses dos usuários
+* Painel administrativo
+* Recursos utilizando inteligência artificial
 
 ---
 
-# 📈 Objetivos Técnicos
+# Conceitos utilizados
 
-Durante o desenvolvimento foram aplicados conceitos importantes de engenharia de software, incluindo:
+Durante o desenvolvimento do projeto foram utilizados conceitos como:
 
-* Arquitetura MVC/MVT
-* Banco de dados relacional
+* Python e Django
+* Arquitetura MVT
 * ORM do Django
+* Banco de dados relacional
 * Autenticação de usuários
-* Organização modular de aplicações
-* Boas práticas de desenvolvimento web
-* Controle de versão com Git
+* CRUD
+* Organização de aplicações Django
+* HTML, CSS e JavaScript
+* Variáveis de ambiente
+* Git e GitHub
 
 ---
 
-# 👨‍💻 Autor
+# Autor
 
 **Kayllan**
 
-Desenvolvedor responsável pelo projeto Vizinhança Solidária.
+Desenvolvedor responsável pelo projeto **Vizinhança Solidária**.
 
 ---
 
-# 📄 Licença
+# Licença
 
-Este projeto foi desenvolvido para fins educacionais, acadêmicos e de aprendizado em desenvolvimento web utilizando Django.
+Projeto desenvolvido para fins educacionais e de aprendizado em desenvolvimento web com Django.
